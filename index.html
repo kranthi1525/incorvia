@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incorvia — Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="incorvia.css" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1C1B22;
+    --ink-soft: #56545F;
+    --ink-faint: #918F98;
+    --violet: #4E3A96;
+    --violet-deep: #372A6D;
+    --violet-pale: #F5F3FA;
+    --gold: #B9843C;
+    --gold-deep: #93692C;
+    --mauve: #A8699C;
+    --paper: #FDFCFA;
+    --cream: #F6F4F0;
+    --line: rgba(28, 27, 34, 0.1);
+    --line-soft: rgba(28, 27, 34, 0.06);
+    --radius: 16px;
+    --radius-lg: 26px;
+    --font-display: "Newsreader", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    /* FIX: this is the "spacing on both sides" you're seeing — some
+       browsers put a default margin on <html> itself (not just <body>),
+       and the moment anything on the page overflows horizontally (a
+       rotated card, a translated element), the browser adds a scrollbar
+       that shifts the viewport and reads as an uneven side gap. Pinning
+       both to full width with zero margin and clipping stray overflow
+       fixes it regardless of the cause. */
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  body { font-family: var(--font-body); background: var(--paper); }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  section { width: 100%; } /* FIX: belt-and-suspenders so .hero / .trust-band always span edge-to-edge */
+
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    background-image:url('assets/images/ic-home-bg.svg');
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(168,105,156,0.25), transparent 60%),
+      linear-gradient(165deg, var(--violet-deep) 0%, #241B4A 55%, var(--ink) 100%);
+   
+    padding: 74px 0 0;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* scattered diamond motif, echoes the brand mark */
+  
+
+  .hero-inner { position: relative; z-index: 1; text-align: center; padding-top: 64px; scale:1.25}
+
+  .rating-row {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 26px; flex-wrap: wrap;
+    
+  }
+  .rating-badges { display: flex; align-items: center; }
+  .rb-circle {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--violet-deep);
+    margin-left: -8px;
+  }
+  .rb-circle:first-child { margin-left: 0; }
+  .rb-circle svg { width: 13px; height: 13px; }
+  .rating-stars { display: flex; gap: 2px; color: var(--gold); margin-left: 6px; }
+  .rating-stars svg { width: 13px; height: 13px; }
+  .rating-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .rating-text span { color: rgba(255,255,255,0.55); font-weight: 500; }
+
+  .hero-inner h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 46px;
+    line-height: 1.18;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  .hero-inner h1 em { font-style: italic; color: var(--mauve); }
+
+  .hero-sub {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.68);
+    margin-bottom: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  }
+  .ai-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(168,105,156,0.18);
+    border: 1px solid rgba(168,105,156,0.5);
+    color: #E7C9E0;
+    padding: 3px 12px;
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .ai-pill svg { width: 11px; height: 11px; }
+  .hero-sub2 { font-size: 13.5px; color: rgba(255,255,255,0.5); margin-bottom: 38px; }
+
+  /* search */
+  .hero-search {
+    max-width: 620px; margin: 0 auto 18px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 100px;
+    padding: 6px 8px 6px 22px;
+  }
+  .hero-search input {
+    flex: 1; background: none; border: none; outline: none;
+    color: #fff; font-size: 14.5px; font-family: var(--font-body);
+  }
+  .hero-search input::placeholder { color: rgba(255,255,255,0.4); }
+  .hero-search button {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--mauve); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background 0.15s ease;
+  }
+  .hero-search button:hover { background: var(--violet); }
+  .hero-search button svg { width: 17px; height: 17px; }
+
+  .suggest-row {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 96px;
+  }
+  .suggest-pill {
+    font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 7px 16px; border-radius: 100px;
+    transition: all 0.15s ease;
+  }
+  .suggest-pill:hover { border-color: var(--mauve); color: #fff; background: rgba(168,105,156,0.12); }
+
+  /* ============ FANNED CARDS ============ */
+  .card-fan {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 0 96px;
+    gap: 0;
+  }
+  .fan-card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 26px 28px 30px;
+    width: 300px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+  }
+  .fan-card h3 {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700; color: var(--ink);
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 10px;
+  }
+  .fan-card h3 svg { width: 13px; height: 13px; color: var(--gold-deep); }
+  .fan-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+
+  .fan-card.left  { transform: rotate(-7deg) translate(38px, 14px); z-index: 1; }
+  .fan-card.mid   { transform: rotate(0deg) translateY(-30px); z-index: 3; box-shadow: 0 24px 48px rgba(0,0,0,0.34); }
+  .fan-card.right { transform: rotate(7deg) translate(-38px, 14px); z-index: 2; }
+
+  .fan-card.left:hover  { transform: rotate(-2deg) translate(38px, -8px) scale(1.03); box-shadow: 0 26px 50px rgba(0,0,0,0.32); z-index: 4; }
+  .fan-card.mid:hover   { transform: rotate(0deg) translateY(-44px) scale(1.03); box-shadow: 0 30px 56px rgba(0,0,0,0.4); }
+  .fan-card.right:hover { transform: rotate(2deg) translate(-38px, -8px) scale(1.03); box-shadow: 0 26px 50px rgba(0,0,0,0.32); z-index: 4; }
+
+  /* curved transition into black band */
+  .curve {
+    position: relative;
+    height: 90px;
+    background: var(--paper);
+    line-height: 0;
+  }
+  .curve img { 
+    position: absolute; 
+    bottom: -1px; left: 0; 
+    width: 100%; height: 250px;
+     z-index: 1; 
+    }
+
+  /* ============ TRUST BAND ============ */
+  .trust-band {
+    background: black;
+    padding: 46px 0 54px;
+    margin-top: -150px; /* overlap the curve */
+    z-index: 10; position: relative;
+  }
+  .trust-band .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+  }
+
+  .quote-block { max-width: 280px; }
+  .quote-block p {
+    color: rgba(255,255,255,0.85);
+    font-size: 13.5px;
+    font-style: italic;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .quote-block .attrib { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .quote-block .attrib a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  .laurel { display: flex; flex-direction: column; align-items: center; text-align: center; flex-shrink: 0; }
+  .laurel-svg { width: 108px; height: 108px; color: rgba(255,255,255,0.85); margin-bottom: 0; }
+  .laurel-text { margin-top: -70px; }
+  .laurel-stars { display: flex; gap: 2px; justify-content: center; color: var(--gold); margin-bottom: 4px; }
+  .laurel-stars svg { width: 12px; height: 12px; }
+  .laurel-count { font-size: 10px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  .laurel-title { font-size: 12px; font-weight: 700; color: #fff; line-height: 1.3; max-width: 120px; }
+  .laurel-year { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .google-block { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .google-badge { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .google-badge svg { width: 22px; height: 22px; }
+  .google-copy b { display: block; font-size: 13.5px; color: #fff; font-weight: 700; margin-bottom: 3px; }
+  .google-copy .g-stars { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .google-copy .g-stars-icons { display: flex; gap: 1px; color: var(--gold); }
+  .google-copy .g-stars-icons svg { width: 11px; height: 11px; }
+  .google-copy .g-rating { font-size: 12px; font-weight: 700; color: #fff; }
+  .google-copy .g-reviews { font-size: 11px; color: var(--mauve); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 860px) {
+    .hero-inner h1 { font-size: 34px; }
+    .card-fan { padding-bottom: 60px; }
+    .fan-card { width: 220px; padding: 18px 20px 22px; }
+    .fan-card.left  { transform: rotate(-6deg) translate(14px, 20px); }
+    .fan-card.mid   { transform: translateY(-10px); }
+    .fan-card.right { transform: rotate(6deg) translate(-14px, 20px); }
+    .trust-band .wrap { justify-content: center; text-align: center; }
+    .quote-block { max-width: 100%; }
+  }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 0 20px; }
+    .hero-inner h1 { font-size: 27px; }
+    .hero-sub, .hero-sub2 { font-size: 13px; }
+    .hero-search { padding: 5px 6px 5px 16px; }
+    .card-fan { flex-direction: column; align-items: center; gap: 18px; padding-bottom: 48px; }
+    .fan-card, .fan-card.left, .fan-card.mid, .fan-card.right {
+      width: 100%; max-width: 320px; transform: none; box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+    }
+    .fan-card.left:hover, .fan-card.mid:hover, .fan-card.right:hover { transform: translateY(-6px); }
+    .motif { display: none; }
+    .trust-band .wrap { flex-direction: column; gap: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials {
+    position: relative;
+    width: 100%;
+    background:
+      linear-gradient(160deg, var(--violet-deep) 0%, #241B4A 55%, var(--ink) 100%);
+    /* padding: 100px 0; */
+    overflow: hidden;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 460px) 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  /* ---- left: founder quote ---- */
+  .testi-intro h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 1.18;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .testi-intro p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 20px;
+  }
+  .testi-author { margin-top: 30px; }
+  .testi-author b {
+    display: block;
+    font-size: 15px;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .testi-author span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ---- right: scrolling review columns ---- */
+  .testi-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 600px;
+    /* fade the top/bottom edges so cards drift in/out rather than clip hard
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%); */
+  }
+  .testi-col { overflow: hidden; height: 100%; }
+  .testi-track {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+  .testi-col.up .testi-track { animation: scroll-up 34s linear infinite; }
+  .testi-col.down .testi-track { animation: scroll-down 34s linear infinite; }
+  .testi-col.down .testi-track { margin-top: -50%; } /* start already offset so it visibly moves down from frame 1 */
+  .testi-col:hover .testi-track { animation-play-state: paused; }
+
+  @keyframes scroll-up   { from { transform: translateY(0);    } to { transform: translateY(-50%); } }
+  @keyframes scroll-down { from { transform: translateY(-50%); } to { transform: translateY(0);     } }
+
+  .review-card {
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+  }
+  .review-card p {
+    font-size: 13.3px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .review-who { display: flex; align-items: center; gap: 10px; }
+  .review-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+  }
+  .review-who b { font-size: 12.8px; color: var(--ink); font-weight: 600; }
+
+  /* palette rotation for avatar initials — no photos needed */
+  .review-avatar.c1 { background: var(--violet); }
+  .review-avatar.c2 { background: var(--mauve); }
+  .review-avatar.c3 { background: var(--gold-deep); }
+  .review-avatar.c4 { background: var(--violet-deep); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px) {
+    .testi-grid { grid-template-columns: 1fr; gap: 48px; }
+    .testi-intro { text-align: left; max-width: 560px; }
+    .testi-columns { height: 480px; }
+  }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 0 20px; }
+    .testimonials { padding: 64px 0; }
+    .testi-intro h2 { font-size: 30px; margin-bottom: 20px; }
+    .testi-intro p { font-size: 14px; }
+    .testi-columns { grid-template-columns: 1fr; height: 420px; }
+    .testi-col.down { display: none; } /* one lane is plenty on small screens */
+    .review-card { padding: 16px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testi-track { animation: none !important; }
+    .testi-col { overflow-y: auto; }
+  }
+
+  /* marquee styles */
+
+   /* ============ PARTNERS ============ */
+  .partners { width: 100%; padding: 100px 0 0; background: var(--paper); }
+
+  .partners-head { text-align: center; margin-bottom: 36px; }
+  .partners-head h2 {
+    display: inline-block;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .partners-head h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 34px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 28px 0;
+    background: linear-gradient(160deg, var(--violet-deep) 0%, #241B4A 55%, var(--ink) 100%);
+  }
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    animation: marquee-scroll 32s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .partner-pill {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    border-radius: 100px;
+    height: 68px;
+    padding: 0 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  }
+  .partner-pill img {
+    height: 24px;
+    width: auto;
+    max-width: 130px;
+    object-fit: contain;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 620px) {
+    .partners { padding: 48px 0 0; }
+    .partners-head h2 { font-size: 21px; }
+    .marquee { padding: 20px 0; }
+    .marquee-track { gap: 14px; }
+    .partner-pill { height: 54px; padding: 0 20px; }
+    .partner-pill img { height: 18px; max-width: 96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  }
+
+  
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .section-head p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  /* ============ SHARED LOGO ROW ============ */
+  .logo-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+  .logo-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .logo-box img {
+    max-height: 50px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .logo-box:hover {
+    border-color: var(--mauve);
+    box-shadow: 0 10px 24px rgba(78,58,150,0.12);
+    transform: translateY(-3px);
+  }
+
+  /* ============ VALIDATED VISION ============ */
+  .validated { padding: 84px 0 76px; background: var(--paper); }
+
+  /* ============ PRESS ============ */
+  .press { padding: 76px 0; background: var(--cream); }
+  .press .section-head { margin-bottom: 40px; }
+  .press .section-head h2 { font-size: 28px; }
+
+  /* ============ ARTICLES ============ */
+  .articles { padding: 84px 0 96px; background: var(--paper); }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .article-card {
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(28,27,34,0.05);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  }
+  .article-card:hover {
+    box-shadow: 0 20px 40px rgba(28,27,34,0.14);
+    transform: translateY(-5px);
+    border-color: var(--line);
+  }
+  .article-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cream); }
+  .article-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .article-card:hover .article-img img { transform: scale(1.05); }
+  .article-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--violet);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+  .article-body { padding: 22px 22px 24px; }
+  .article-body h3 {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .article-body p {
+    font-size: 13.3px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .read-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--violet);
+    transition: gap 0.2s ease, color 0.2s ease;
+  }
+  .read-link svg { width: 14px; height: 14px; transition: transform 0.2s ease; }
+  .article-card:hover .read-link { color: var(--gold-deep); }
+  .article-card:hover .read-link svg { transform: translateX(3px); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .logo-row { grid-template-columns: repeat(3, 1fr); }
+    .article-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .validated, .articles { padding: 56px 0; }
+    .press { padding: 56px 0; }
+    .section-head h2 { font-size: 24px; }
+    .logo-row { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .logo-box { height: 68px; padding: 12px 14px; }
+    .logo-box img { max-height: 22px; }
+    .article-grid { grid-template-columns: 1fr; gap: 20px; }
+  }
+  
+</style>
+</head>
+<body>
+<header id="siteHeader">
+  <div class="headerRow">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo.png" alt="Incorvia" />
+    </a>
+    <ul class="primaryNav">
+      <li><a href="#" class="isCurrent">Home</a></li>
+      <li class="hasFlyout">
+        <a href="#directory">Services</a>
+        <div class="flyoutPanel">
+          <a href="private-limited-company-registration.html"><i class="fa-solid fa-building"></i>Company Registration</a>
+          <a href="#directory"><i class="fa-solid fa-receipt"></i>GST &amp; Taxation</a>
+          <a href="#directory"><i class="fa-solid fa-award"></i>Trademark &amp; IP</a>
+          <a href="#directory"><i class="fa-solid fa-stamp"></i>Licenses &amp; Compliance</a>
+          <div class="flyoutFoot">
+            <a href="#directory">Browse the full directory <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+          </div>
+        </div>
+      </li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+    <div class="headerActions">
+      <a href="#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+      <button class="menuButton" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="mobileNav" id="mobileNav">
+  <div class="mobileNavBody">
+    <button class="closeMobile" id="closeMobile" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#directory">Services</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+    <a href="#lead" class="mobileNavCta">Get Started</a>
+  </div>
+</div>
+
+<section class="hero">
+
+  <div class="wrap hero-inner">
+
+    <div class="rating-row">
+      <div class="rating-badges">
+        <div class="rb-circle"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.27c0-.82-.07-1.6-.2-2.36H12v4.47h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.55-5.17 3.55-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.96H1.28v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.94 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.94-2.85 3.59-4.96 6.72-4.96z"/></svg></div>
+        <div class="rb-circle"><svg viewBox="0 0 24 24" fill="#00B67A"><path d="M12 2l2.6 7.9h8.4l-6.8 4.9 2.6 7.9-6.8-4.9-6.8 4.9 2.6-7.9L1 9.9h8.4z"/></svg></div>
+        <div class="rb-circle"><svg viewBox="0 0 24 24" fill="var(--violet)"><circle cx="12" cy="12" r="10"/></svg></div>
+      </div>
+      <div class="rating-stars">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z" opacity="0.4"/></svg>
+      </div>
+      <span class="rating-text">4.5/5 <span>(20k+ Reviews)</span></span>
+    </div>
+
+    <h1>Build your business with intent.<br>Run it sharper <em>with Incorvia.</em></h1>
+
+    <p class="hero-sub">
+      Simplifying legal, tax and compliance the
+      <span class="ai-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+        expert-led
+      </span>
+      way. Trusted by thousands.
+    </p>
+    <p class="hero-sub2">Every filing backed by a real, licensed professional.</p>
+
+    <div class="hero-search">
+      <input type="text" placeholder="Try &lsquo;Private Limited Company Registration&rsquo;">
+      <button aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+    </div>
+
+    <div class="suggest-row">
+      <a href="#" class="suggest-pill">Trademark Registration</a>
+      <a href="#" class="suggest-pill">GST Registration</a>
+      <a href="#" class="suggest-pill">Company Registration</a>
+      <a href="#" class="suggest-pill">Lawyer Consultation</a>
+    </div>
+
+    <div class="card-fan">
+      <div class="fan-card left">
+        <h3>Start Your Business
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </h3>
+        <p>Launch effortlessly with guided incorporation and expert filing.</p>
+        <img src="assets/images/ic-start-business.webp" alt="" style="margin-top: 12px; width: 100%; border-radius: 8px;"/>
+      </div>
+      <div class="fan-card mid">
+        <h3>Manage Your Business
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </h3>
+        <p>Stay compliant and in control with automated filings, dashboards, and real-time alerts.</p>
+        <img src="assets/images/ic-manage-business-zpf.svg" alt="" style="margin-top: 12px; width: 100%; border-radius: 8px;"/>
+      </div>
+      <div class="fan-card right">
+        <h3>Protect Your Business
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </h3>
+        <p>Secure your brand with trademark and IP protection built to last.</p>
+        <img src="assets/images/ic-protect-business-zpf.svg" alt="" style="margin-top: 12px; width: 100%; border-radius: 8px;"/>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="curve">
+    <img src="assets/images/semi-circle.svg" alt="" style="object-fit: cover;"/>
+  </div>
+</section>
+
+<section class="trust-band">
+  <div class="wrap">
+    <!-- <div class="quote-block">
+      <p>&ldquo;Registration, filing, and legal help in one place — it just makes sense.&rdquo;</p>
+      <p class="attrib">Review by <a href="#">Sanjivani Awale on Google</a></p>
+    </div>
+
+    <div class="laurel">
+      <div class="laurel-text">
+        <img src="assets/images/zolvit.svg" alt="" class="laurel-stars"/>
+      </div>
+    </div>
+
+    <div class="google-block" style="scale:1.5">
+      <div class="google-badge">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.27c0-.82-.07-1.6-.2-2.36H12v4.47h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.55-5.17 3.55-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.96H1.28v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.94 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.94-2.85 3.59-4.96 6.72-4.96z"/></svg>
+      </div>
+      <div class="google-copy">
+        <b>Google Reviews</b>
+        <div class="g-stars">
+          <div class="g-stars-icons">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9l-5 5 1.2 7.1L12 17.8 5.8 21.1 7 14 2 9l7.1-.7z" opacity="0.4"/></svg>
+          </div>
+          <span class="g-rating">4.5/5</span>
+        </div>
+        <div class="g-reviews">20k+ Happy Reviews</div>
+      </div>
+    </div> -->
+  </div>
+</section>
+
+
+
+<section class="partners">
+  <div class="partners-head">
+    <h2>Trusted Partners</h2>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <!-- set 1 — replace src with your own logo files -->
+      <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+      <!-- set 2 — exact duplicate, required for a seamless loop -->
+        <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ VALIDATED VISION ============ -->
+<section class="validated">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Validated Vision, Exceptional Results</h2>
+      <p>We combine expert-backed solutions with intelligent automation to deliver faster filings, smarter decisions, and zero compliance stress. With Incorvia, results aren't promised — they're proven.</p>
+    </div>
+    <div class="logo-row">
+      <div class="logo-box"><img src="assets/images/marquee/ic-incorpp.svg" alt="InCorp"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-m2.svg" alt="M12"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-maatrum.svg" alt="Maatrum"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section class="press">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Incorvia in News</h2>
+    </div>
+    <div class="logo-row">
+      <div class="logo-box"><img src="assets/images/press/et.svg" alt="The Economic Times"></div>
+      <div class="logo-box"><img src="assets/images/press/forbes.svg" alt="Forbes"></div>
+      <div class="logo-box"><img src="assets/images/press/financial-express.svg" alt="The Financial Express"></div>
+      <div class="logo-box"><img src="assets/images/press/businessline.svg" alt="BusinessLine"></div>
+      <div class="logo-box"><img src="assets/images/press/economic-times-digital.svg" alt="Economic Times"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTICLES ============ -->
+<section class="articles">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Articles</h2>
+    </div>
+    <div class="article-grid">
+
+      <article class="article-card">
+        <div class="article-img">
+          <img src="assets/images/articles/nri-property.jpg" alt="Buying Property in India as an NRI">
+          <span class="article-tag">Incorvia</span>
+        </div>
+        <div class="article-body">
+          <h3>Buying Property in India as an NRI: Eligibility, Taxes &amp; Legal Process (2026)</h3>
+          <p>The purchase of property in India by an NRI is possible under FEMA regulations, but it comes with a distinct set of eligibility rules and tax obligations.</p>
+          <a href="#" class="read-link">Read Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-img">
+          <img src="assets/images/articles/llp-stamp-duty.jpg" alt="Stamp Duty on LLP Agreement">
+          <span class="article-tag">Incorvia</span>
+        </div>
+        <div class="article-body">
+          <h3>Stamp Duty on LLP Agreement 2026</h3>
+          <p>Stamp duty on an LLP agreement is a state subject, so the amount payable varies depending on where the agreement is executed and registered.</p>
+          <a href="#" class="read-link">Read Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-img">
+          <img src="assets/images/articles/itc-gst.jpg" alt="Input Tax Credit under GST">
+          <span class="article-tag">Incorvia</span>
+        </div>
+        <div class="article-body">
+          <h3>Input Tax Credit (ITC) Under GST: Meaning, Eligibility, Claim Process, Rules &amp; Examples (2026)</h3>
+          <p>Input Tax Credit lets a GST-registered business offset the tax paid on eligible purchases against its output tax liability.</p>
+          <a href="#" class="read-link">Read Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="testimonials">
+  <div class="wrap testi-grid">
+
+    <div class="testi-intro">
+      <h2>Your success is our priority</h2>
+      <p>"We started Incorvia because we saw brilliant founders held back by paperwork, not by ideas. Our job is to make legal and compliance feel like the easiest part of building a business."</p>
+      <p>"We pair technology with a bench of licensed professionals who actually pick up the phone. Your success is our priority — because when you grow, we've done our job."</p>
+      <div class="testi-author">
+        <b>Ananya Rao</b>
+        <span>Founder &amp; CEO, Incorvia</span>
+      </div>
+    </div>
+
+    <div class="testi-columns">
+      <div class="testi-col up">
+        <div class="testi-track">
+          <div class="review-card">
+            <p>Filed my GST registration in under a week. My relationship manager followed up at every step so I never had to chase anyone.</p>
+            <div class="review-who"><div class="review-avatar c1">RK</div><b>Ravi K.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Incorporating my private limited company felt intimidating until I found Incorvia — the checklist and document upload made it painless.</p>
+            <div class="review-who"><div class="review-avatar c2">MS</div><b>Meera S.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Trademark search and filing done in one sitting. The lawyer on the call actually explained the risks instead of just pushing paperwork.</p>
+            <div class="review-who"><div class="review-avatar c3">AJ</div><b>Arjun J.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Their compliance dashboard caught a filing deadline I would have completely missed. Genuinely saved me a penalty.</p>
+            <div class="review-who"><div class="review-avatar c4">PN</div><b>Priya N.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Quick, accurate, and the CA handling my case was patient with all my questions. Highly recommend for first-time founders.</p>
+            <div class="review-who"><div class="review-avatar c1">SD</div><b>Sanjay D.</b></div>
+          </div>
+          <!-- duplicate set for seamless loop -->
+          <div class="review-card">
+            <p>Filed my GST registration in under a week. My relationship manager followed up at every step so I never had to chase anyone.</p>
+            <div class="review-who"><div class="review-avatar c1">RK</div><b>Ravi K.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Incorporating my private limited company felt intimidating until I found Incorvia — the checklist and document upload made it painless.</p>
+            <div class="review-who"><div class="review-avatar c2">MS</div><b>Meera S.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Trademark search and filing done in one sitting. The lawyer on the call actually explained the risks instead of just pushing paperwork.</p>
+            <div class="review-who"><div class="review-avatar c3">AJ</div><b>Arjun J.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Their compliance dashboard caught a filing deadline I would have completely missed. Genuinely saved me a penalty.</p>
+            <div class="review-who"><div class="review-avatar c4">PN</div><b>Priya N.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Quick, accurate, and the CA handling my case was patient with all my questions. Highly recommend for first-time founders.</p>
+            <div class="review-who"><div class="review-avatar c1">SD</div><b>Sanjay D.</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-col down">
+        <div class="testi-track">
+          <div class="review-card">
+            <p>The team helped me register a trademark across two classes and kept me posted at every stage of examination.</p>
+            <div class="review-who"><div class="review-avatar c2">VT</div><b>Vikram T.</b></div>
+          </div>
+          <div class="review-card">
+            <p>I switched to Incorvia after a bad experience with a local CA. The difference in responsiveness has been night and day.</p>
+            <div class="review-who"><div class="review-avatar c3">NK</div><b>Nisha K.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Loved how the platform breaks GST filing into three simple steps — no jargon, no guessing what document goes where.</p>
+            <div class="review-who"><div class="review-avatar c4">DP</div><b>Deepak P.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Our startup's annual compliance used to eat a full week every quarter. Incorvia's dashboard cut that down to a day.</p>
+            <div class="review-who"><div class="review-avatar c1">SR</div><b>Sunita R.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Extremely professional support while renewing our licenses. Every question was answered clearly and quickly.</p>
+            <div class="review-who"><div class="review-avatar c2">KM</div><b>Karan M.</b></div>
+          </div>
+          <!-- duplicate set for seamless loop -->
+          <div class="review-card">
+            <p>The team helped me register a trademark across two classes and kept me posted at every stage of examination.</p>
+            <div class="review-who"><div class="review-avatar c2">VT</div><b>Vikram T.</b></div>
+          </div>
+          <div class="review-card">
+            <p>I switched to Incorvia after a bad experience with a local CA. The difference in responsiveness has been night and day.</p>
+            <div class="review-who"><div class="review-avatar c3">NK</div><b>Nisha K.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Loved how the platform breaks GST filing into three simple steps — no jargon, no guessing what document goes where.</p>
+            <div class="review-who"><div class="review-avatar c4">DP</div><b>Deepak P.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Our startup's annual compliance used to eat a full week every quarter. Incorvia's dashboard cut that down to a day.</p>
+            <div class="review-who"><div class="review-avatar c1">SR</div><b>Sunita R.</b></div>
+          </div>
+          <div class="review-card">
+            <p>Extremely professional support while renewing our licenses. Every question was answered clearly and quickly.</p>
+            <div class="review-who"><div class="review-avatar c2">KM</div><b>Karan M.</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footerTop">
+    <div class="footerBrand">
+      <img src="assets/images/logo.png" alt="Incorvia" />
+      <p>Business registration, tax filings, and compliance for founders and small businesses across India — one dedicated expert, start to finish.</p>
+      <div class="footerSocials">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footerCol">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#lead">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footerCol">
+      <h4>Registrations</h4>
+      <ul>
+        <li><a href="#directory">Private Limited Company</a></li>
+        <li><a href="#directory">LLP Registration</a></li>
+        <li><a href="#directory">OPC Registration</a></li>
+      </ul>
+    </div>
+    <div class="footerCol">
+      <h4>Compliance</h4>
+      <ul>
+        <li><a href="#directory">GST Returns</a></li>
+        <li><a href="#directory">Annual ROC Filing</a></li>
+        <li><a href="#directory">DIR-3 KYC</a></li>
+        <li><a href="#directory">Trademark Renewal</a></li>
+      </ul>
+    </div>
+    <div class="footerCol newsletterBox">
+      <h4>Stay Updated</h4>
+      <p>Get compliance deadline reminders in your inbox.</p>
+      
+      <div class="footerAddress">
+        Incorvia Filing Desk<br />
+        Rourkela, Odisha, India
+        <p style="margin-top:8px;"><a href="mailto:hello@incorvia.in">hello@incorvia.in</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="footerBottom">
+    <span>© 2026 Incorvia. All rights reserved.</span>
+    <div>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Security</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header
+  const siteHeader = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) siteHeader.classList.add('isPinned');
+    else siteHeader.classList.remove('isPinned');
+  });
+
+  // Mobile menu
+  document.getElementById('menuButton').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.add('isOpen');
+  });
+  document.getElementById('closeMobile').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.remove('isOpen');
+  });
+  document.querySelectorAll('.mobileNav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('isOpen'));
+  });
+
+  // Scroll reveal
+  function revealOnScroll() {
+    document.querySelectorAll('.fadeUp, .fadeLeft, .fadeRight').forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) el.classList.add('isVisible');
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+
+  // Lead form submit (front-end only — no backend wired up)
+  const leadForm = document.getElementById('leadForm');
+  leadForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('leadSubmit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    setTimeout(() => {
+      document.getElementById('formFields').style.display = 'none';
+      const note = document.getElementById('successNote');
+      note.hidden = false;
+      requestAnimationFrame(() => note.classList.add('isActive'));
+    }, 500);
+  });
+</script>
+
+</body>
+</html>
