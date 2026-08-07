@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Incorvia — Hero</title>
+<title>Incorvia</title>
+<link rel="icon" type="image/png" href="assets/images/mark.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="incorvia.css" />
@@ -50,7 +53,177 @@
 
   section { width: 100%; } /* FIX: belt-and-suspenders so .hero / .trust-band always span edge-to-edge */
 
-  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+  /* .wrap { max-width: 1400px; margin: 0 auto; padding: 0 32px; } */
+
+  /* ============================================================
+     HEADER / PRIMARY NAV
+     ============================================================ */
+  #siteHeader {
+    background: rgba(252, 251, 254, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 100;
+  }
+  .headerRow {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand { display: flex; align-items: center; }
+  .brand-mark { font-family: Georgia, serif; font-weight: 700; font-style: italic; font-size: 22px; color: var(--violet-deep); }
+
+  .primaryNav { display: flex; align-items: center; gap: 34px; }
+  .primaryNav > li > a {
+    display: flex; align-items: center; gap: 5px;
+    color: var(--ink-soft);
+    font-size: 15px; font-weight: 600;
+    padding: 6px 0;
+    position: relative;
+  }
+  .primaryNav > li > a i.fa-chevron-down { font-size: 10px; transition: transform 0.2s ease; }
+  .primaryNav > li > a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 100%;
+    height: 2px;
+    background: var(--gold);
+    transition: right 0.25s ease;
+  }
+  .primaryNav a:hover::after, .primaryNav a.isCurrent::after { right: 0; }
+  .primaryNav a:hover, .primaryNav a.isCurrent { color: var(--ink); }
+
+  .headerActions { display: flex; align-items: center; gap: 18px; }
+  .ctaCompact {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    background: var(--violet); color: #fff;
+    font-size: 14px; font-weight: 700;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .ctaCompact:hover { background: var(--violet-deep); transform: translateY(-1px); }
+  .menuButton { display: none; background: none; border: none; font-size: 20px; color: var(--ink); }
+
+  /* ============================================================
+     SERVICES DROPDOWN — categories only, no sub-services
+     ============================================================ */
+  .hasFlyout { position: relative; }
+
+  .flyoutMenu {
+    display: none;
+    position: absolute;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 560px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 70px rgba(34, 26, 59, 0.16);
+    overflow: hidden;
+  }
+  .hasFlyout:hover .flyoutMenu,
+  .hasFlyout:focus-within .flyoutMenu { display: block; }
+  .hasFlyout:hover > a i.fa-chevron-down { transform: rotate(180deg); }
+
+  .flyoutGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+    padding: 20px;
+  }
+  .flyoutGrid a {
+    display: flex; align-items: center; gap: 11px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 13.6px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: background 0.15s, color 0.15s;
+  }
+  .flyoutGrid a i {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--violet-pale);
+    color: var(--violet);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  /* .flyoutGrid a:hover { background: var(--violet-pale); color: var(--violet-deep); } */
+  /* .flyoutGrid a:hover i { background: var(--violet); color: #fff; } */
+
+  .flyoutFoot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--paper);
+  }
+  .flyoutFoot a { font-size: 13px; font-weight: 700; color: var(--violet); display: inline-flex; align-items: center; gap: 7px; }
+  .flyoutFoot a i { font-size: 11px; transition: transform 0.15s; }
+  /* .flyoutFoot a:hover i { transform: translateX(3px); } */
+  .flyoutFoot span { font-size: 12px; color: var(--ink-faint); }
+
+  /* ============================================================
+     MOBILE NAV — flat list of categories
+     ============================================================ */
+  .mobileNav {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--violet-deep);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  .mobileNav.isOpen { transform: translateX(0); }
+  .mobileNavBody { padding: 26px 28px 44px; }
+  .closeMobile { background: none; border: none; color: #fff; font-size: 24px; float: right; margin-bottom: 40px; }
+  .mobileNav > .mobileNavBody > ul { clear: both; }
+  .mobileNav li { border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .mobileNav > .mobileNavBody > ul > li > a,
+  .mobileServicesToggle {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 15px 2px;
+    color: rgba(255,255,255,0.92);
+    font-size: 16px; font-weight: 600;
+    background: none; border: none; width: 100%; text-align: left;
+  }
+  .mobileServicesToggle i { font-size: 12px; transition: transform 0.2s; color: rgba(255,255,255,0.5); }
+  .mobileServicesToggle.isOpen i { transform: rotate(180deg); }
+  .mobileSubList { display: none; padding: 0 2px 14px; }
+  .mobileSubList.isOpen { display: block; }
+  .mobileSubList a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0 10px 4px;
+    font-size: 14px; font-weight: 500;
+    color: rgba(255,255,255,0.72);
+  }
+  .mobileSubList a i { font-size: 12px; color: var(--gold); width: 16px; }
+  .mobileNavCta {
+    display: inline-block; margin-top: 24px;
+    padding: 12px 22px;
+    background: var(--gold); color: var(--ink);
+    border-radius: 50px; font-weight: 700; font-size: 14px;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1024px) {
+    .primaryNav { display: none; }
+    .menuButton { display: block; }
+    .mobileNav { display: block; }
+  }
+  @media (max-width: 620px) {
+    .flyoutMenu { width: 92vw; }
+  }
 
   /* ============ HERO ============ */
   .hero {
@@ -215,8 +388,17 @@
     margin-top: -150px; /* overlap the curve */
     z-index: 10; position: relative;
   }
-  .trust-band .wrap {
-    display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+  .trust-band .wrap_trust_band {
+    display: flex; align-items: center; justify-content: space-between;  flex-wrap: wrap;
+    justify-items: baseline;
+    max-width: 1000px;
+    margin: 0 auto;
+    scale: 1.2;
+  }
+  .wrap_trust_band .box{
+    /* border: 1px solid green; */
+    width: 220px;
+    /* display: ; */
   }
 
   .quote-block { max-width: 280px; }
@@ -251,18 +433,22 @@
 
   /* ============ RESPONSIVE ============ */
   @media (max-width: 860px) {
-    .hero-inner h1 { font-size: 34px; }
+    .hero-inner{ max-width: 560px; margin: 0 auto;  }
+    .hero-inner h1 { font-size: 14px; }
     .card-fan { padding-bottom: 60px; }
     .fan-card { width: 220px; padding: 18px 20px 22px; }
     .fan-card.left  { transform: rotate(-6deg) translate(14px, 20px); }
     .fan-card.mid   { transform: translateY(-10px); }
     .fan-card.right { transform: rotate(6deg) translate(-14px, 20px); }
-    .trust-band .wrap { justify-content: center; text-align: center; }
+    .trust-band .wrap_trust_band { justify-content: center; text-align: center; }
     .quote-block { max-width: 100%; }
   }
 
   @media (max-width: 620px) {
-    .wrap { padding: 0 20px; }
+    /* .wrap { padding: 0 20px; } */
+    .hero-inner{overflow: hidden;}
+    .curve img{position: relative; top: 70px; display: none;}
+    .partners{margin-top: 60px}
     .hero-inner h1 { font-size: 27px; }
     .hero-sub, .hero-sub2 { font-size: 13px; }
     .hero-search { padding: 5px 6px 5px 16px; }
@@ -272,9 +458,91 @@
     }
     .fan-card.left:hover, .fan-card.mid:hover, .fan-card.right:hover { transform: translateY(-6px); }
     .motif { display: none; }
-    .trust-band .wrap { flex-direction: column; gap: 30px; }
+    .trust-band .wrap_trust_band { flex-direction: column; gap: 30px; }
+    .trust-band{margin-top: 0;}
   }
 
+  @media (max-width: 620px) {
+  .card-fan {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 32px;
+  }
+
+  .fan-card {
+    width: 88%;
+    max-width: 320px;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.28);
+  }
+
+  /* Start Your Business — sits at the back, fully visible at the top */
+  .fan-card.left {
+    transform: rotate(-4deg);
+    z-index: 1;
+    margin-bottom: 0;
+  }
+
+  /* Manage Your Business — front-most card, overlaps up into the card above it */
+  .fan-card.mid {
+    transform: rotate(3deg);
+    z-index: 3;
+    margin-top: -56px;
+  }
+
+  /* Protect Your Business — tucked behind Manage, only its bottom edge peeks out */
+  .fan-card.right {
+    transform: rotate(-3deg);
+    z-index: 2;
+    margin-top: -132px;
+  }
+
+  /* keep hover/tap from fighting the stacked layout on touch devices */
+  .fan-card.left:hover,
+  .fan-card.mid:hover,
+  .fan-card.right:hover {
+    transform: inherit;
+  }
+}@media (max-width: 620px) {
+  .card-fan {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 32px;
+  }
+
+  .fan-card {
+    width: 88%;
+    max-width: 320px;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.28);
+  }
+
+  /* Start Your Business — sits at the back, fully visible at the top */
+  .fan-card.left {
+    transform: rotate(-4deg);
+    z-index: 1;
+    margin-bottom: 0;
+  }
+
+  /* Manage Your Business — front-most card, overlaps up into the card above it */
+  .fan-card.mid {
+    transform: rotate(3deg);
+    z-index: 3;
+    margin-top: -56px;
+  }
+
+  /* Protect Your Business — tucked behind Manage, only its bottom edge peeks out */
+  .fan-card.right {
+    transform: rotate(-3deg);
+    z-index: 2;
+    margin-top: -132px;
+  }
+
+  /* keep hover/tap from fighting the stacked layout on touch devices */
+  .fan-card.left:hover,
+  .fan-card.mid:hover,
+  .fan-card.right:hover {
+    transform: inherit;
+  }
+}
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 
@@ -385,7 +653,8 @@
   }
 
   @media (max-width: 620px) {
-    .wrap { padding: 0 20px; }
+    /* .wrap { padding: 0 20px; } */
+    /* .hero{ padding: 0;} */
     .testimonials { padding: 64px 0; }
     .testi-intro h2 { font-size: 30px; margin-bottom: 20px; }
     .testi-intro p { font-size: 14px; }
@@ -508,7 +777,7 @@
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 12px;
-    height: 84px;
+    height: 104px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -516,7 +785,7 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
   .logo-box img {
-    max-height: 50px;
+    max-height: 70px;
     max-width: 100%;
     object-fit: contain;
   }
@@ -534,6 +803,58 @@
   .press .section-head { margin-bottom: 40px; }
   .press .section-head h2 { font-size: 28px; }
 
+  /* ============ STATS BAND ============ */
+  .stats-band {
+    max-width: 1400px;
+    background:
+      radial-gradient(ellipse 700px 400px at 85% 0%, rgba(168,105,156,0.2), transparent 60%),
+      linear-gradient(160deg, var(--violet-deep) 0%, #241B4A 55%, var(--ink) 100%);
+    padding: 56px 0;
+    margin: 0 auto;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 8px 20px;
+    border-left: 1px solid rgba(255,255,255,0.14);
+  }
+  .stat-item:first-child { border-left: none; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 42px;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .stat-number span { color: var(--gold); }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.62);
+    letter-spacing: 0.01em;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 860px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+    .stat-item:nth-child(3) { border-left: none; }
+  }
+  @media (max-width: 560px) {
+    /* .wrap { padding: 0 20px; } */
+    .stats-band { padding: 44px 0; }
+    .stats-grid { grid-template-columns: 1fr; row-gap: 28px; }
+    .stat-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 24px; }
+    .stat-item:first-child { border-top: none; padding-top: 8px; }
+    .stat-number { font-size: 34px; }
+  }
   /* ============ ARTICLES ============ */
   .articles { padding: 84px 0 96px; background: var(--paper); }
 
@@ -612,46 +933,358 @@
     .logo-box img { max-height: 22px; }
     .article-grid { grid-template-columns: 1fr; gap: 20px; }
   }
+ @media (max-width: 768px) {
+    .hero {
+        padding: 138px 52px ;
+    }
+}
+
+  .statsSection{
+     background: var(--ink); padding: 100px 32px; 
+  }
+  
+.statsBand {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  text-align: center;
+}
+.statItem .statNum {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  color: #fff;
+}
+.statItem .statLabel {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .founderInner { grid-template-columns: 1fr; gap: 36px; }
+  .founderCard { max-width: 320px; margin: 0 auto; }
+}
+@media (max-width: 768px) {
+  .founderSection, .compassSection, .helpSection { padding: 68px 22px; }
+  .compassGrid, .helpColumns { grid-template-columns: 1fr; }
+  .statsBand { grid-template-columns: 1fr; gap: 22px; }
+}
+
+ .support { padding: 90px 0 100px; background: var(--paper); }
+
+  .support-head { text-align: center; max-width: 560px; margin: 0 auto 56px; }
+  .support-head h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 36px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .support-head p { font-size: 15px; color: var(--ink-soft); }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+
+  .support-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 34px 28px 28px;
+    text-align: center;
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  }
+  .support-card:hover {
+    box-shadow: 0 20px 40px rgba(28,27,34,0.1);
+    transform: translateY(-5px);
+    border-color: rgba(78,58,150,0.25);
+  }
+
+  .support-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .support-card > p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    min-height: 40px;
+  }
+
+  .consult-btn {
+    display: inline-block;
+    background: var(--violet-deep);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 34px;
+    border-radius: 10px;
+    margin-top: 22px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .consult-btn:hover { background: var(--violet); transform: translateY(-2px); }
+
+  .support-photo {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--cream);
+  }
+  .support-photo img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .support-card:hover .support-photo img { transform: scale(1.05); }
+
+  .support-badge {
+    position: absolute;
+    left: 12px; bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(28,27,34,0.68);
+    backdrop-filter: blur(3px);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px 6px 6px;
+    border-radius: 100px;
+  }
+  .support-badge .check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .support-badge .check svg { width: 11px; height: 11px; color: #fff; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .support-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  }
+  @media (max-width: 620px) {
+    /* .wrap { padding: 50px 50px; } */
+    .support { padding: 60px 0 70px; }
+    .support-head h2 { font-size: 27px; }
+    .support-head { margin-bottom: 40px; }
+    .support-card { padding: 28px 22px 24px; }
+  }
+
+a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  .wrap_support { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  .compare { padding: 90px 0 100px; background: var(--paper); }
+
+  .compare-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+  .compare-head h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 34px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .compare-head p { font-size: 14.5px; color: var(--ink-soft); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .compare-card {
+    border-radius: 20px;
+    padding: 34px 32px 38px;
+    text-align: center;
+  }
+  .compare-card.old {
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+  .compare-card.new {
+    background: rgba(78,58,150,0.045);
+    border: 1.5px solid var(--violet);
+    box-shadow: 0 18px 40px rgba(78,58,150,0.12);
+  }
+
+  .compare-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .compare-card > p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 380px;
+    margin: 0 auto 20px;
+  }
+
+  .diagram-wrap { width: 100%; max-width: 360px; margin: 8px auto 0; }
+  .diagram-wrap img { width: 100%; height: auto; }
+
+  .signup-btn {
+    display: block;
+    width: 100%;
+    background: var(--violet-deep);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 15px 0;
+    border-radius: 10px;
+    margin-top: 26px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .signup-btn:hover { background: var(--violet); transform: translateY(-2px); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 860px) {
+    .compare-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  }
+  @media (max-width: 620px) {
+    /* .wrap { padding: 0 20px; } */
+    .compare { padding: 60px 0 70px; }
+    .compare-head h2 { font-size: 25px; }
+    .compare-head { margin-bottom: 40px; }
+    .compare-card { padding: 26px 20px 30px; }
+    .diagram-wrap { max-width: 300px; }
+  }
   
 </style>
 </head>
 <body>
+
 <header id="siteHeader">
   <div class="headerRow">
-    <a href="index.html" class="brand">
-      <img src="assets/images/logo.png" alt="Incorvia" />
-    </a>
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="Incorvia" /></a>
+
     <ul class="primaryNav">
       <li><a href="#" class="isCurrent">Home</a></li>
-      <li class="hasFlyout">
-        <a href="#directory">Services</a>
-        <div class="flyoutPanel">
-          <a href="private-limited-company-registration.html"><i class="fa-solid fa-building"></i>Company Registration</a>
-          <a href="#directory"><i class="fa-solid fa-receipt"></i>GST &amp; Taxation</a>
-          <a href="#directory"><i class="fa-solid fa-award"></i>Trademark &amp; IP</a>
-          <a href="#directory"><i class="fa-solid fa-stamp"></i>Licenses &amp; Compliance</a>
-          <div class="flyoutFoot">
-            <a href="#directory">Browse the full directory <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+
+      <li class="hasFlyout" tabindex="0">
+        <a href="#directory">Services <i class="fa-solid fa-chevron-down"></i></a>
+
+        <div class="flyoutMenu">
+          <div class="flyoutGrid">
+            <a href="#directory"><i class="fa-solid fa-building"></i>Business Registration</a>
+            <a href="#directory"><i class="fa-solid fa-hand-holding-heart"></i>NGO &amp; Non-Profit</a>
+            <a href="#directory"><i class="fa-solid fa-award"></i>Trademark &amp; IP</a>
+            <a href="#directory"><i class="fa-solid fa-stamp"></i>Licenses &amp; Certifications</a>
+            <a href="#directory"><i class="fa-solid fa-utensils"></i>FSSAI Services</a>
+            <a href="#directory"><i class="fa-solid fa-receipt"></i>GST Services</a>
+            <a href="#directory"><i class="fa-solid fa-file-invoice-dollar"></i>Income Tax &amp; TDS</a>
+            <a href="#directory"><i class="fa-solid fa-landmark"></i>MCA / ROC Compliance</a>
+            <a href="#directory"><i class="fa-solid fa-users"></i>HR &amp; Payroll Compliance</a>
+            <a href="#directory"><i class="fa-solid fa-chart-line"></i>Accounting &amp; Advisory</a>
+            <a href="#directory"><i class="fa-solid fa-file-signature"></i>Legal Drafting</a>
+            <a href="#directory"><i class="fa-solid fa-scale-balanced"></i>Dispute Resolution</a>
+            <a href="#directory"><i class="fa-solid fa-leaf"></i>Environmental &amp; Regulatory</a>
+            <a href="#directory"><i class="fa-solid fa-earth-americas"></i>International Setup</a>
+            <a href="#directory"><i class="fa-solid fa-building-columns"></i>Fintech Licensing</a>
+            <a href="#directory"><i class="fa-solid fa-calculator"></i>Free Business Tools</a>
           </div>
+          <div class="flyoutFoot">
+            <a href="#directory">Browse the full directory <i class="fa-solid fa-arrow-right"></i></a>
+            <span>16 categories</span>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+
+    <div class="headerActions">
+      <a href="#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+      <button class="menuButton" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobileNav" id="mobileNav">
+  <div class="mobileNavBody">
+    <button class="closeMobile" id="closeMobile" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li>
+        <button class="mobileServicesToggle" id="mobileServicesToggle">
+          Services <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mobileSubList" id="mobileSubList">
+          <a href="#directory">Business Registration</a>
+          <a href="#directory">NGO &amp; Non-Profit</a>
+          <a href="#directory">Trademark &amp; IP</a>
+          <a href="#directory">Licenses &amp; Certifications</a>
+          <a href="#directory">FSSAI Services</a>
+          <a href="#directory">GST Services</a>
+          <a href="#directory">Income Tax &amp; TDS</a>
+          <a href="#directory">MCA / ROC Compliance</a>
+          <a href="#directory">HR &amp; Payroll Compliance</a>
+          <a href="#directory">Accounting &amp; Advisory</a>
+          <a href="#directory">Legal Drafting</a>
+          <a href="#directory">Dispute Resolution</a>
+          <a href="#directory">Environmental &amp; Regulatory</a>
+          <a href="#directory">International Setup</a>
+          <a href="#directory">Fintech Licensing</a>
+          <a href="#directory">Free Business Tools</a>
         </div>
       </li>
       <li><a href="#process">How It Works</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="#lead">Contact</a></li>
     </ul>
-    <div class="headerActions">
-      <a href="#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
-      <button class="menuButton" id="menuButton" aria-label="Open menu">☰</button>
-    </div>
+    <a href="#lead" class="mobileNavCta">Get Started</a>
   </div>
-</header>
+</div>
 
+<!-- ============ MOBILE NAV ============ -->
 <div class="mobileNav" id="mobileNav">
   <div class="mobileNavBody">
     <button class="closeMobile" id="closeMobile" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="#">Home</a></li>
-      <li><a href="#directory">Services</a></li>
+      <li>
+        <button class="mobileServicesToggle" id="mobileServicesToggle">
+          Services <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mobileSubList" id="mobileSubList">
+          <a href="#directory">Business Registration &amp; Incorporation</a>
+          <a href="#directory">NGO &amp; Non-Profit Registration</a>
+          <a href="#directory">Trademark, Copyright &amp; IP</a>
+          <a href="#directory">Licenses &amp; Certifications</a>
+          <a href="#directory">FSSAI Services</a>
+          <a href="#directory">GST Services</a>
+          <a href="#directory">Income Tax &amp; TDS</a>
+          <a href="#directory">MCA / ROC Compliance</a>
+          <a href="#directory">HR &amp; Payroll Compliance</a>
+          <a href="#directory">Accounting &amp; Advisory</a>
+          <a href="#directory">Legal Drafting &amp; Agreements</a>
+          <a href="#directory">Legal Dispute Resolution</a>
+          <a href="#directory">Environmental &amp; Regulatory</a>
+          <a href="#directory">International Business Setup</a>
+          <a href="#directory">Regulatory &amp; Fintech Licensing</a>
+          <a href="#directory">Free Business Tools</a>
+        </div>
+      </li>
       <li><a href="#process">How It Works</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="#lead">Contact</a></li>
@@ -663,7 +1296,7 @@
 <section class="hero">
 
   <div class="wrap hero-inner">
-
+    <img src="assets/images/mark.png" alt="" class="caseWatermark" />
     <div class="rating-row">
       <div class="rating-badges">
         <div class="rb-circle"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.27c0-.82-.07-1.6-.2-2.36H12v4.47h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.55-5.17 3.55-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.96H1.28v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.94 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.94-2.85 3.59-4.96 6.72-4.96z"/></svg></div>
@@ -738,19 +1371,19 @@
 </section>
 
 <section class="trust-band">
-  <div class="wrap">
-    <!-- <div class="quote-block">
+  <div class="wrap_trust_band">
+    <div class="quote-block box">
       <p>&ldquo;Registration, filing, and legal help in one place — it just makes sense.&rdquo;</p>
       <p class="attrib">Review by <a href="#">Sanjivani Awale on Google</a></p>
     </div>
 
     <div class="laurel">
-      <div class="laurel-text">
-        <img src="assets/images/zolvit.svg" alt="" class="laurel-stars"/>
+      <div class="laurel-text box">
+        <img src="assets/images/voted.png" alt="" class="laurel-stars"/>
       </div>
-    </div>
+    </div> 
 
-    <div class="google-block" style="scale:1.5">
+    <div class="google-block box" style="scale:1.5">
       <div class="google-badge">
         <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.27c0-.82-.07-1.6-.2-2.36H12v4.47h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.55-5.17 3.55-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.96H1.28v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58v-3.1H1.28a12 12 0 0 0 0 10.78z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.94 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.94-2.85 3.59-4.96 6.72-4.96z"/></svg>
       </div>
@@ -768,7 +1401,7 @@
         </div>
         <div class="g-reviews">20k+ Happy Reviews</div>
       </div>
-    </div> -->
+    </div> 
   </div>
 </section>
 
@@ -831,96 +1464,66 @@
 
 
 
-<!-- ============ VALIDATED VISION ============ -->
-<section class="validated">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Validated Vision, Exceptional Results</h2>
-      <p>We combine expert-backed solutions with intelligent automation to deliver faster filings, smarter decisions, and zero compliance stress. With Incorvia, results aren't promised — they're proven.</p>
-    </div>
-    <div class="logo-row">
-      <div class="logo-box"><img src="assets/images/marquee/ic-incorpp.svg" alt="InCorp"></div>
-      <div class="logo-box"><img src="assets/images/marquee/ic-m2.svg" alt="M12"></div>
-      <div class="logo-box"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari"></div>
-      <div class="logo-box"><img src="assets/images/marquee/ic-maatrum.svg" alt="Maatrum"></div>
-      <div class="logo-box"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
-    </div>
-  </div>
-</section>
+<section class="support">
+  <div class="wrap_support">
 
-<!-- ============ PRESS ============ -->
-<section class="press">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Incorvia in News</h2>
+    <div class="support-head">
+      <h2>Professional Support on Demand</h2>
+      <p>We guide you through legal, financial, and compliance challenges.</p>
     </div>
-    <div class="logo-row">
-      <div class="logo-box"><img src="assets/images/press/et.svg" alt="The Economic Times"></div>
-      <div class="logo-box"><img src="assets/images/press/forbes.svg" alt="Forbes"></div>
-      <div class="logo-box"><img src="assets/images/press/financial-express.svg" alt="The Financial Express"></div>
-      <div class="logo-box"><img src="assets/images/press/businessline.svg" alt="BusinessLine"></div>
-      <div class="logo-box"><img src="assets/images/press/economic-times-digital.svg" alt="Economic Times"></div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ ARTICLES ============ -->
-<section class="articles">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Articles</h2>
-    </div>
-    <div class="article-grid">
+    <div class="support-grid">
 
-      <article class="article-card">
-        <div class="article-img">
-          <img src="assets/images/articles/nri-property.jpg" alt="Buying Property in India as an NRI">
-          <span class="article-tag">Incorvia</span>
+      <div class="support-card">
+        <h3>Lawyers</h3>
+        <p>For contracts, notices, and litigation support.</p>
+        
+        <div class="support-photo">
+          <img src="assets/images/banners/lawyer.webp" alt="Lawyer available for consultation">
+          <span class="support-badge">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            205+ Lawyers
+          </span>
         </div>
-        <div class="article-body">
-          <h3>Buying Property in India as an NRI: Eligibility, Taxes &amp; Legal Process (2026)</h3>
-          <p>The purchase of property in India by an NRI is possible under FEMA regulations, but it comes with a distinct set of eligibility rules and tax obligations.</p>
-          <a href="#" class="read-link">Read Details
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </article>
+        <a href="#" class="consult-btn">Consult Now</a>
+      </div>
 
-      <article class="article-card">
-        <div class="article-img">
-          <img src="assets/images/articles/llp-stamp-duty.jpg" alt="Stamp Duty on LLP Agreement">
-          <span class="article-tag">Incorvia</span>
+      <div class="support-card">
+        <h3>Chartered Accountants (CAs)</h3>
+        <p>For tax filings, audits, and financial planning.</p>
+        
+        <div class="support-photo">
+          <img src="assets/images/banners/ca.webp" alt="Chartered Accountant available for consultation">
+          <span class="support-badge">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            256+ CAs
+          </span>
         </div>
-        <div class="article-body">
-          <h3>Stamp Duty on LLP Agreement 2026</h3>
-          <p>Stamp duty on an LLP agreement is a state subject, so the amount payable varies depending on where the agreement is executed and registered.</p>
-          <a href="#" class="read-link">Read Details
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </article>
+        <a href="#" class="consult-btn">Consult Now</a>
+      </div>
 
-      <article class="article-card">
-        <div class="article-img">
-          <img src="assets/images/articles/itc-gst.jpg" alt="Input Tax Credit under GST">
-          <span class="article-tag">Incorvia</span>
+      <div class="support-card">
+        <h3>Company Secretaries (CSs)</h3>
+        <p>For regulatory compliance and corporate governance.</p>
+        
+        <div class="support-photo">
+          <img src="assets/images/banners/cs.webp" alt="Company Secretary available for consultation">
+          <span class="support-badge">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            200+ CS
+          </span>
         </div>
-        <div class="article-body">
-          <h3>Input Tax Credit (ITC) Under GST: Meaning, Eligibility, Claim Process, Rules &amp; Examples (2026)</h3>
-          <p>Input Tax Credit lets a GST-registered business offset the tax paid on eligible purchases against its output tax liability.</p>
-          <a href="#" class="read-link">Read Details
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </article>
+        <a href="#" class="consult-btn">Consult Now</a>
+      </div>
 
     </div>
   </div>
 </section>
+
 
 
 <section class="testimonials">
-  <div class="wrap testi-grid">
+  <div class="wrap_support testi-grid">
 
     <div class="testi-intro">
       <h2>Your success is our priority</h2>
@@ -1028,6 +1631,160 @@
 
   </div>
 </section>
+
+
+<!-- ============ VALIDATED VISION ============ -->
+<section class="validated">
+  <div class="wrap_support">
+    <div class="section-head">
+      <h2>Validated Vision, Exceptional Results</h2>
+      <p>We combine expert-backed solutions with intelligent automation to deliver faster filings, smarter decisions, and zero compliance stress. With Incorvia, results aren't promised — they're proven.</p>
+    </div>
+    <div class="logo-row">
+      <div class="logo-box"><img src="assets/images/marquee/ic-incorpp.svg" alt="InCorp"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-m2.svg" alt="M12"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-maatrum.svg" alt="Maatrum"></div>
+      <div class="logo-box"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section class="press">
+  <div class="wrap_support">
+    <div class="section-head">
+      <h2>Incorvia in News</h2>
+    </div>
+    <div class="logo-row">
+      <div class="logo-box"><img src="assets/images/ic-et.svg" alt="The Economic Times"></div>
+      <div class="logo-box"><img src="assets/images/ic-forbes.svg" alt="Forbes"></div>
+      <div class="logo-box"><img src="assets/images/ic-the-financial.svg" alt="The Financial Express"></div>
+      <div class="logo-box"><img src="assets/images/ic-business-line.svg" alt="BusinessLine"></div>
+      <div class="logo-box"><img src="assets/images/ic-your-story.svg" alt="Your Story"></div>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap_support">
+
+    <div class="compare-head">
+      <h2>Everything Your Business Needs to Grow, Right Here</h2>
+      <p>Stop juggling and start expanding</p>
+    </div>
+
+    <div class="compare-grid">
+
+      <!-- ============ OLD WAY ============ -->
+      <div class="compare-card old">
+        <h3>The Old Way</h3>
+        <p>Slow manual filing, error-prone, and full of paperwork. Deadlines are easy to miss, and expert help feels out of reach.</p>
+
+        <div class="diagram-wrap old">
+          <img src="assets/images/banners/old.svg" alt="The Old Way — scattered manual processes">
+        </div>
+      </div>
+
+      <!-- ============ NEW WAY ============ -->
+      <div class="compare-card new">
+        <h3>The Incorvia Way</h3>
+        <p>Quick AI-powered filing, precise, and automated. You get smart alerts, secure document storage, and expert support anytime you need it.</p>
+
+        <div class="diagram-wrap new">
+          <img src="assets/images/banners/new_way.svg" alt="The Incorvia Way — connected automated hub">
+        </div>
+
+        <a href="#" class="signup-btn">Signup for Incorvia 360</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+
+<section class="stats-band">
+  <div class="wrap stats-grid">
+
+    <div class="stat-item">
+      <div class="stat-number"><span>20,000</span>+</div>
+      <div class="stat-label">Businesses Registered</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-number"><span>1,000</span>+</div>
+      <div class="stat-label">Verified Legal &amp; Tax Experts</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-number"><span>4.5</span>/5</div>
+      <div class="stat-label">Average Customer Rating</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-number"><span>98</span>%</div>
+      <div class="stat-label">On-Time Filing Success Rate</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============ ARTICLES ============ -->
+<section class="articles">
+  <div class="wrap_support">
+    <div class="section-head">
+      <h2>Articles</h2>
+    </div>
+    <div class="article-grid">
+
+      <article class="article-card">
+        <div class="article-img">
+          <img src="assets/images/banners/articles-bn-1.webp" alt="Buying Property in India as an NRI">
+          <span class="article-tag">Incorvia</span>
+        </div>
+        <div class="article-body">
+          <h3>Buying Property in India as an NRI: Eligibility, Taxes &amp; Legal Process (2026)</h3>
+          <p>The purchase of property in India by an NRI is possible under FEMA regulations, but it comes with a distinct set of eligibility rules and tax obligations.</p>
+          <a href="#" class="read-link">Read Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-img">
+          <img src="assets/images/banners/articles-bn-2.webp" alt="Stamp Duty on LLP Agreement">
+          <span class="article-tag">Incorvia</span>
+        </div>
+        <div class="article-body">
+          <h3>Stamp Duty on LLP Agreement 2026</h3>
+          <p>Stamp duty on an LLP agreement is a state subject, so the amount payable varies depending on where the agreement is executed and registered.</p>
+          <a href="#" class="read-link">Read Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-img">
+          <img src="assets/images/banners/articles-bn-3.svg" alt="Input Tax Credit under GST">
+          <span class="article-tag">Incorvia</span>
+        </div>
+        <div class="article-body">
+          <h3>Input Tax Credit (ITC) Under GST: Meaning, Eligibility, Claim Process, Rules &amp; Examples (2026)</h3>
+          <p>Input Tax Credit lets a GST-registered business offset the tax paid on eligible purchases against its output tax liability.</p>
+          <a href="#" class="read-link">Read Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <!-- ── FOOTER ── -->
 <footer>
   <div class="footerTop">
@@ -1088,47 +1845,22 @@
 </footer>
 
 <script>
-  // Sticky header
-  const siteHeader = document.getElementById('siteHeader');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 60) siteHeader.classList.add('isPinned');
-    else siteHeader.classList.remove('isPinned');
-  });
-
-  // Mobile menu
-  document.getElementById('menuButton').addEventListener('click', () => {
+   document.getElementById('menuButton').addEventListener('click', () => {
     document.getElementById('mobileNav').classList.add('isOpen');
   });
   document.getElementById('closeMobile').addEventListener('click', () => {
     document.getElementById('mobileNav').classList.remove('isOpen');
   });
-  document.querySelectorAll('.mobileNav a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('isOpen'));
+
+  const mobileToggle = document.getElementById('mobileServicesToggle');
+  const mobileSub = document.getElementById('mobileSubList');
+  mobileToggle.addEventListener('click', () => {
+    mobileToggle.classList.toggle('isOpen');
+    mobileSub.classList.toggle('isOpen');
   });
 
-  // Scroll reveal
-  function revealOnScroll() {
-    document.querySelectorAll('.fadeUp, .fadeLeft, .fadeRight').forEach(el => {
-      const top = el.getBoundingClientRect().top;
-      if (top < window.innerHeight - 100) el.classList.add('isVisible');
-    });
-  }
-  window.addEventListener('scroll', revealOnScroll);
-  revealOnScroll();
-
-  // Lead form submit (front-end only — no backend wired up)
-  const leadForm = document.getElementById('leadForm');
-  leadForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const btn = document.getElementById('leadSubmit');
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    setTimeout(() => {
-      document.getElementById('formFields').style.display = 'none';
-      const note = document.getElementById('successNote');
-      note.hidden = false;
-      requestAnimationFrame(() => note.classList.add('isActive'));
-    }, 500);
+  document.querySelectorAll('.mobileNav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('isOpen'));
   });
 </script>
 

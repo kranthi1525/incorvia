@@ -75,14 +75,7 @@ a { color: inherit; }
   position: relative;
   transition: color 0.2s;
 }
-.primaryNav a::after {
-  content: '';
-  position: absolute;
-  bottom: -3px; left: 0; right: 100%;
-  height: 2px;
-  background: var(--gold);
-  transition: right 0.25s ease;
-}
+
 .primaryNav a:hover::after,
 .primaryNav a.isCurrent::after { right: 0; }
 .primaryNav a:hover,
