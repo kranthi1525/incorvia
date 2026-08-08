@@ -8,51 +8,260 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="incorvia.css" />
+<style>
+   /* ============================================================
+     HEADER / PRIMARY NAV
+     ============================================================ */
+  #siteHeader {
+    background: rgba(252, 251, 254, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 100;
+  }
+  .headerRow {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand { display: flex; align-items: center; }
+  .brand-mark { font-family: Georgia, serif; font-weight: 700; font-style: italic; font-size: 22px; color: var(--violet-deep); }
+
+  .primaryNav { display: flex; align-items: center; gap: 34px; }
+  .primaryNav > li > a {
+    display: flex; align-items: center; gap: 5px;
+    color: var(--ink-soft);
+    font-size: 15px; font-weight: 600;
+    padding: 6px 0;
+    position: relative;
+  }
+  .primaryNav > li > a i.fa-chevron-down { font-size: 10px; transition: transform 0.2s ease; }
+  .primaryNav > li > a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 100%;
+    height: 2px;
+    background: var(--gold);
+    transition: right 0.25s ease;
+  }
+  .primaryNav a:hover::after, .primaryNav a.isCurrent::after { right: 0; }
+  .primaryNav a:hover, .primaryNav a.isCurrent { color: var(--ink); }
+
+  .headerActions { display: flex; align-items: center; gap: 18px; }
+  .ctaCompact {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    background: var(--violet); color: #fff;
+    font-size: 14px; font-weight: 700;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .ctaCompact:hover { background: var(--violet-deep); transform: translateY(-1px); }
+  .menuButton { display: none; background: none; border: none; font-size: 20px; color: var(--ink); }
+
+  /* ============================================================
+     SERVICES DROPDOWN — categories only, no sub-services
+     ============================================================ */
+  .hasFlyout { position: relative; }
+
+  .flyoutMenu {
+    display: none;
+    position: absolute;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 560px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 70px rgba(34, 26, 59, 0.16);
+    overflow: hidden;
+  }
+  .hasFlyout:hover .flyoutMenu,
+  .hasFlyout:focus-within .flyoutMenu { display: block; }
+  .hasFlyout:hover > a i.fa-chevron-down { transform: rotate(180deg); }
+
+  .flyoutGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+    padding: 20px;
+  }
+  .flyoutGrid a {
+    display: flex; align-items: center; gap: 11px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 13.6px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: background 0.15s, color 0.15s;
+  }
+  .flyoutGrid a i {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--violet-pale);
+    color: var(--violet);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  /* .flyoutGrid a:hover { background: var(--violet-pale); color: var(--violet-deep); } */
+  /* .flyoutGrid a:hover i { background: var(--violet); color: #fff; } */
+
+  .flyoutFoot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--paper);
+  }
+  .flyoutFoot a { font-size: 13px; font-weight: 700; color: var(--violet); display: inline-flex; align-items: center; gap: 7px; }
+  .flyoutFoot a i { font-size: 11px; transition: transform 0.15s; }
+  /* .flyoutFoot a:hover i { transform: translateX(3px); } */
+  .flyoutFoot span { font-size: 12px; color: var(--ink-faint); }
+
+  /* ============================================================
+     MOBILE NAV — flat list of categories
+     ============================================================ */
+  .mobileNav {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--violet-deep);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  .mobileNav.isOpen { transform: translateX(0); }
+  .mobileNavBody { padding: 26px 28px 44px; }
+  .closeMobile { background: none; border: none; color: #fff; font-size: 24px; float: right; margin-bottom: 40px; }
+  .mobileNav > .mobileNavBody > ul { clear: both; }
+  .mobileNav li { border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .mobileNav > .mobileNavBody > ul > li > a,
+  .mobileServicesToggle {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 15px 2px;
+    color: rgba(255,255,255,0.92);
+    font-size: 16px; font-weight: 600;
+    background: none; border: none; width: 100%; text-align: left;
+  }
+  .mobileServicesToggle i { font-size: 12px; transition: transform 0.2s; color: rgba(255,255,255,0.5); }
+  .mobileServicesToggle.isOpen i { transform: rotate(180deg); }
+  .mobileSubList { display: none; padding: 0 2px 14px; }
+  .mobileSubList.isOpen { display: block; }
+  .mobileSubList a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0 10px 4px;
+    font-size: 14px; font-weight: 500;
+    color: rgba(255,255,255,0.72);
+  }
+  .mobileSubList a i { font-size: 12px; color: var(--gold); width: 16px; }
+  .mobileNavCta {
+    display: inline-block; margin-top: 24px;
+    padding: 12px 22px;
+    background: var(--gold); color: var(--ink);
+    border-radius: 50px; font-weight: 700; font-size: 14px;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1024px) {
+    .primaryNav { display: none; }
+    .menuButton { display: block; }
+    .mobileNav { display: block; }
+  }
+  @media (max-width: 620px) {
+    .flyoutMenu { width: 92vw; }
+  }
+</style>
 </head>
 <body>
 
-<!-- ── HEADER ── -->
 <header id="siteHeader">
   <div class="headerRow">
-    <a href="index.html" class="brand">
-      <img src="assets/images/logo.png" alt="Incorvia" />
-    </a>
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="Incorvia" /></a>
+
     <ul class="primaryNav">
-      <li><a href="index.html">Home</a></li>
-      <li class="hasFlyout">
-        <a href="index.html#directory">Services</a>
-        <div class="flyoutPanel">
-          <a href="private-limited-company-registration.html"><i class="fa-solid fa-building"></i>Company Registration</a>
-          <a href="index.html#directory"><i class="fa-solid fa-receipt"></i>GST &amp; Taxation</a>
-          <a href="index.html#directory"><i class="fa-solid fa-award"></i>Trademark &amp; IP</a>
-          <a href="index.html#directory"><i class="fa-solid fa-stamp"></i>Licenses &amp; Compliance</a>
+      <li><a href="#" >Home</a></li>
+
+      <li class="hasFlyout" tabindex="0">
+        <a href="#directory">Services <i class="fa-solid fa-chevron-down"></i></a>
+
+        <div class="flyoutMenu">
+          <div class="flyoutGrid">
+            <a href="Business_registration.html"><i class="fa-solid fa-building"></i>Business Registration</a>
+            <a href="ngo-registration.html"><i class="fa-solid fa-hand-holding-heart"></i>NGO &amp; Non-Profit</a>
+            <a href="trademark-intellectual-property.html"><i class="fa-solid fa-award"></i>Trademark,copyright &amp; IP (IPR)</a>
+            <a href="licenses-certifications.html"><i class="fa-solid fa-stamp"></i>Licenses &amp; Certifications</a>
+            <a href="fssai-services.html"><i class="fa-solid fa-utensils"></i>FSSAI Services</a>
+            <a href="gst-services.html"><i class="fa-solid fa-receipt"></i>GST Services</a>
+            <a href="income-tax-tds.html"><i class="fa-solid fa-file-invoice-dollar"></i>Income Tax &amp; TDS</a>
+            <a href="mca-roc-compliance.html"><i class="fa-solid fa-landmark"></i>MCA / ROC Compliance</a>
+            <a href="hr-payroll-labour-compliance.html"><i class="fa-solid fa-users"></i>HR &amp; Payroll Compliance</a>
+            <a href="accounting-financial-advisory.html"><i class="fa-solid fa-chart-line"></i>Accounting &amp; Advisory</a>
+            <a href="legal-drafting-agreements.html"><i class="fa-solid fa-file-signature"></i>Legal Drafting &amp; Agreements</a>
+            <a href="legal-dispute-resolution.html"><i class="fa-solid fa-scale-balanced"></i>Dispute Resolution</a>
+            <a href="environmental-regulatory.html"><i class="fa-solid fa-leaf"></i>Environmental &amp; Regulatory</a>
+            <a href="international-business-setup.html"><i class="fa-solid fa-earth-americas"></i>International Business Setup</a>
+            <a href="regulatory-fintech-licensing.html"><i class="fa-solid fa-building-columns"></i>Regulatory / Fintech Licensing</a>
+            <a href="#directory"><i class="fa-solid fa-calculator"></i>Free Business Tools</a>
+          </div>
           <div class="flyoutFoot">
-            <a href="index.html#directory">Browse the full directory <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+            <a href="#directory">Browse the full directory <i class="fa-solid fa-arrow-right"></i></a>
+            <span>16 categories</span>
           </div>
         </div>
       </li>
-      <li><a href="index.html#process">How It Works</a></li>
+
       <li><a href="about.html" class="isCurrent">About</a></li>
-      <li><a href="index.html#lead">Contact</a></li>
+      <li><a href="#lead">Contact</a></li>
     </ul>
+
     <div class="headerActions">
-      <a href="index.html#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
-      <button class="menuButton" id="menuButton" aria-label="Open menu">☰</button>
+      <a href="#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+      <button class="menuButton" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 </header>
 
+<!-- ============ MOBILE NAV ============ -->
 <div class="mobileNav" id="mobileNav">
   <div class="mobileNavBody">
     <button class="closeMobile" id="closeMobile" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="index.html">Home</a></li>
-      <li><a href="index.html#directory">Services</a></li>
-      <li><a href="index.html#process">How It Works</a></li>
+      <li>
+        <button class="mobileServicesToggle" id="mobileServicesToggle">
+          Services <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mobileSubList" id="mobileSubList">
+          <a href="Business_registration.html">Business Registration</a>
+          <a href="ngo-registration.html">NGO &amp; Non-Profit</a>
+          <a href="trademark-intellectual-property.html">Trademark &amp; IP</a>
+          <a href="licenses-certifications.html">Licenses &amp; Certifications</a>
+          <a href="fssai-services.html">FSSAI Services</a>
+          <a href="gst-services.html">GST Services</a>
+          <a href="income-tax-tds.html">Income Tax &amp; TDS</a>
+          <a href="mca-roc-compliance.html">MCA / ROC Compliance</a>
+          <a href="hr-payroll-labour-compliance.html">HR &amp; Payroll Compliance</a>
+          <a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a>
+          <a href="legal-drafting-agreements.html">Legal Drafting</a>
+          <a href="legal-dispute-resolution.html">Legal Dispute Resolution</a>
+          <a href="environmental-regulatory.html">Environmental &amp; Regulatory</a>
+          <a href="international-business-setup.html">International Business Setup</a>
+          <a href="regulatory-fintech-licensing.html">Regulatory Fintech Licensing</a>
+          <a href="#directory">Free Business Tools</a>
+        </div>
+      </li>
       <li><a href="about.html">About</a></li>
-      <li><a href="index.html#lead">Contact</a></li>
+      <li><a href="#lead">Contact</a></li>
     </ul>
-    <a href="index.html#lead" class="mobileNavCta">Get Started</a>
+    <a href="#lead" class="mobileNavCta">Get Started</a>
   </div>
 </div>
 
@@ -330,81 +539,160 @@
 
 </main>
 
-<!-- ── FOOTER ── -->
 <footer>
-  <div class="footerTop">
-    <div class="footerBrand">
-      <img src="assets/images/logo.png" alt="Incorvia" />
-      <p>Business registration, tax filings, and compliance for founders and small businesses across India — one dedicated expert, start to finish.</p>
+  <div class="footerWrap">
+
+    <div class="footerLogo"><img src="assets/images/logo.png" alt=""></div>
+
+    <!-- ============ TIER 1: quick-link columns ============ -->
+    <div class="footerGrid">
+
+      <div class="footerCol">
+        <h4>Registrations</h4>
+        <ul>
+          <li><a href="Business_registration.html">Business Registration</a></li>
+          <li><a href="ngo-registration.html">NGO &amp; Non-Profit</a></li>
+          <li><a href="international-business-setup.html">International Setup</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Tax &amp; GST</h4>
+        <ul>
+          <li><a href="gst-services.html">GST Services</a></li>
+          <li><a href="income-tax-tds.html">Income Tax &amp; TDS</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="mca-roc-compliance.html">MCA / ROC Compliance</a></li>
+          <li><a href="hr-payroll-labour-compliance.html">HR &amp; Payroll</a></li>
+          <li><a href="environmental-regulatory.html">Environmental &amp; Regulatory</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>IP &amp; Licensing</h4>
+        <ul>
+          <li><a href="trademark-intellectual-property.html">Trademark &amp; IP</a></li>
+          <li><a href="licenses-certifications.html">Licenses &amp; Certifications</a></li>
+          <li><a href="fssai-services.html">FSSAI Services</a></li>
+          <li><a href="regulatory-fintech-licensing.html">Fintech Licensing</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Legal &amp; Advisory</h4>
+        <ul>
+          <li><a href="legal-drafting-agreements.html">Legal Drafting</a></li>
+          <li><a href="legal-dispute-resolution.html">Dispute Resolution</a></li>
+          <li><a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ============ TIER 2: flowing quick-link rows ============ -->
+    <div class="footerRows">
+
+      <div class="footerRow">
+        <h4>Quick Links</h4>
+        <div class="footerRowLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="#process">How It Works</a>
+          <a href="#directory">All Services</a>
+          <a href="#lead">Contact</a>
+        </div>
+      </div>
+
+      <div class="footerRow">
+        <h4>Free Tools</h4>
+        <div class="footerRowLinks">
+          <a href="#directory">GST Calculator</a>
+          <a href="#directory">Income Tax Calculator</a>
+          <a href="#directory">TDS Calculator</a>
+          <a href="#directory">Company Name Availability Check</a>
+          <a href="#directory">Trademark Search</a>
+          <a href="#directory">NIC Code Lookup</a>
+          <a href="#directory">Compliance Deadline Calendar</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ LEGAL BLURB ============ -->
+    <div class="footerLegal">
+      <p>By continuing past this page, you agree to our <a href="#">Terms of Service</a>, <a href="#">Cookie Policy</a>, <a href="#">Privacy Policy</a> and <a href="#">Refund Policy</a>. © 2026 Incorvia. All rights reserved.</p>
+      <p>Incorvia Filing Desk, Rourkela, Odisha, India. Reach us at <a href="mailto:hello@incorvia.in">hello@incorvia.in</a>.</p>
+      <p>Please note we are a facilitation platform enabling access to reliable professionals. We do not act as a law firm and do not provide legal services ourselves. The information on this site is for general informational purposes only and should not be relied upon as legal advice or opinion.</p>
+    </div>
+
+  </div>
+
+  <!-- ============ BOTTOM BAR ============ -->
+  <div class="footerBottom">
+    <div class="footerBottomLeft">
+      <a href="about.html">About Us</a>
+      <a href="#">Press</a>
+      <a href="#lead">Contact Us</a>
+      <a href="#">Partner With Us</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footerBottomRight">
+      <div class="trustBadge"><i class="fa-solid fa-shield-halved"></i> Data Protected &amp; Encrypted</div>
       <div class="footerSocials">
         <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      </div>
-    </div>
-    <div class="footerCol">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="index.html#process">How It Works</a></li>
-        <li><a href="index.html#lead">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footerCol">
-      <h4>Registrations</h4>
-      <ul>
-        <li><a href="private-limited-company-registration.html">Private Limited Company</a></li>
-        <li><a href="index.html#directory">LLP Registration</a></li>
-        <li><a href="index.html#directory">Startup India Recognition</a></li>
-      </ul>
-    </div>
-    <div class="footerCol">
-      <h4>Compliance</h4>
-      <ul>
-        <li><a href="index.html#directory">GST Returns</a></li>
-        <li><a href="index.html#directory">Annual ROC Filing</a></li>
-        <li><a href="index.html#directory">Trademark Renewal</a></li>
-      </ul>
-    </div>
-    <div class="footerCol newsletterBox">
-      <h4>Stay Updated</h4>
-      <p>Get compliance deadline reminders in your inbox.</p>
-      
-      <div class="footerAddress">
-        Incorvia Filing Desk<br />
-        Rourkela, Odisha, India
-        <p style="margin-top:8px;"><a href="mailto:hello@incorvia.in">hello@incorvia.in</a></p>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
       </div>
     </div>
   </div>
-  <div class="footerBottom">
-    <span>© 2026 Incorvia. All rights reserved.</span>
-    <div>
-      <a href="#">Terms</a>
-      <a href="#">Privacy</a>
-      <a href="#">Security</a>
-    </div>
-  </div>
+
+  <!-- <div class="footerWrap" style="padding-top:0; padding-bottom:28px; display:flex; gap:12px; flex-wrap:wrap;">
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-google-play"></i>
+      <span class="storeText"><small>Get it on</small><span>Google Play</span></span>
+    </a>
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-apple"></i>
+      <span class="storeText"><small>Download on the</small><span>App Store</span></span>
+    </a>
+  </div> -->
+
 </footer>
 
+
 <script>
+  // Sticky header
   const siteHeader = document.getElementById('siteHeader');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 60) siteHeader.classList.add('isPinned');
     else siteHeader.classList.remove('isPinned');
   });
-
-  document.getElementById('menuButton').addEventListener('click', () => {
+ document.getElementById('menuButton').addEventListener('click', () => {
     document.getElementById('mobileNav').classList.add('isOpen');
   });
   document.getElementById('closeMobile').addEventListener('click', () => {
     document.getElementById('mobileNav').classList.remove('isOpen');
   });
+
+  const mobileToggle = document.getElementById('mobileServicesToggle');
+  const mobileSub = document.getElementById('mobileSubList');
+  mobileToggle.addEventListener('click', () => {
+    mobileToggle.classList.toggle('isOpen');
+    mobileSub.classList.toggle('isOpen');
+  });
+
   document.querySelectorAll('.mobileNav a').forEach(a => {
     a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('isOpen'));
   });
 
+  // Scroll reveal
   function revealOnScroll() {
     document.querySelectorAll('.fadeUp, .fadeLeft, .fadeRight').forEach(el => {
       const top = el.getBoundingClientRect().top;

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FSSAI Food License Registration & Compliance — Incorvia</title>
+<link rel="icon" type="image/png" href="assets/images/mark.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<!-- <link rel="stylesheet" href="one.css" /> -->
+<link rel="stylesheet" href="services.css" />
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="headerRow">
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="Incorvia" /></a>
+
+    <ul class="primaryNav">
+      <li><a href="index.html">Home</a></li>
+
+
+      <li class="hasFlyout" tabindex="0">
+        <a href="#"  class="isCurrent">Services <i class="fa-solid fa-chevron-down"></i></a>
+
+        <div class="flyoutMenu">
+          <div class="flyoutGrid">
+            <a href="Business_registration.html"><i class="fa-solid fa-building"></i>Business Registration</a>
+            <a href="ngo-registration.html"><i class="fa-solid fa-hand-holding-heart"></i>NGO &amp; Non-Profit</a>
+            <a href="trademark-intellectual-property.html"><i class="fa-solid fa-award"></i>Trademark,copyright &amp; IP (IPR)</a>
+            <a href="licenses-certifications.html"><i class="fa-solid fa-stamp"></i>Licenses &amp; Certifications</a>
+            <a href="fssai-services.html"><i class="fa-solid fa-utensils"></i>FSSAI Services</a>
+            <a href="gst-services.html"><i class="fa-solid fa-receipt"></i>GST Services</a>
+            <a href="income-tax-tds.html"><i class="fa-solid fa-file-invoice-dollar"></i>Income Tax &amp; TDS</a>
+            <a href="mca-roc-compliance.html"><i class="fa-solid fa-landmark"></i>MCA / ROC Compliance</a>
+            <a href="hr-payroll-labour-compliance.html"><i class="fa-solid fa-users"></i>HR &amp; Payroll Compliance</a>
+            <a href="accounting-financial-advisory.html"><i class="fa-solid fa-chart-line"></i>Accounting &amp; Advisory</a>
+            <a href="legal-drafting-agreements.html"><i class="fa-solid fa-file-signature"></i>Legal Drafting &amp; Agreements</a>
+            <a href="legal-dispute-resolution.html"><i class="fa-solid fa-scale-balanced"></i>Dispute Resolution</a>
+            <a href="environmental-regulatory.html"><i class="fa-solid fa-leaf"></i>Environmental &amp; Regulatory</a>
+            <a href="international-business-setup.html"><i class="fa-solid fa-earth-americas"></i>International Business Setup</a>
+            <a href="regulatory-fintech-licensing.html"><i class="fa-solid fa-building-columns"></i>Regulatory / Fintech Licensing</a>
+            <a href="#directory"><i class="fa-solid fa-calculator"></i>Free Business Tools</a>
+          </div>
+          <div class="flyoutFoot">
+            <a href="#directory">Browse the full directory <i class="fa-solid fa-arrow-right"></i></a>
+            <span>16 categories</span>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+
+    <div class="headerActions">
+      <a href="#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+      <button class="menuButton" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobileNav" id="mobileNav">
+  <div class="mobileNavBody">
+    <button class="closeMobile" id="closeMobile" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <button class="mobileServicesToggle" id="mobileServicesToggle">
+          Services <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mobileSubList" id="mobileSubList">
+          <a href="Business_registration.html">Business Registration</a>
+          <a href="ngo-registration.html">NGO &amp; Non-Profit</a>
+          <a href="trademark-intellectual-property.html">Trademark &amp; IP</a>
+          <a href="licenses-certifications.html">Licenses &amp; Certifications</a>
+          <a href="fssai-services.html">FSSAI Services</a>
+          <a href="gst-services.html">GST Services</a>
+          <a href="income-tax-tds.html">Income Tax &amp; TDS</a>
+          <a href="mca-roc-compliance.html">MCA / ROC Compliance</a>
+          <a href="hr-payroll-labour-compliance.html">HR &amp; Payroll Compliance</a>
+          <a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a>
+          <a href="legal-drafting-agreements.html">Legal Drafting</a>
+          <a href="legal-dispute-resolution.html">Legal Dispute Resolution</a>
+          <a href="environmental-regulatory.html">Environmental &amp; Regulatory</a>
+          <a href="international-business-setup.html">International Business Setup</a>
+          <a href="regulatory-fintech-licensing.html">Regulatory Fintech Licensing</a>
+          <a href="#directory">Free Business Tools</a>
+        </div>
+      </li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+    <a href="#lead" class="mobileNavCta">Get Started</a>
+  </div>
+</div>
+
+<main>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+
+        <div class="iso-badge fadeUp">
+          <span class="shield-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" fill="var(--violet)"/>
+              <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Only ISO 27001 Certified Platform in</span>
+          <span class="flag">🇮🇳</span>
+        </div>
+
+        <h1 class="main-heading fadeUp">FSSAI Food License & Registration Online in India</h1>
+
+        <div class="description-box fadeUp">
+          <p>Get your 14-digit FSSAI food license for restaurants, cloud kitchens, food manufacturing, imports, and e-commerce food sales. We manage FoSCoS portal applications, renewals, annual returns, and food label compliance.</p>
+          <p class="reviewer">Reviewed by <a href="#">CA Phaneendra P</a>, Food Safety & Licensing Advisor</p>
+          <p class="updated">Last Updated on July 04 2026, 10:00 AM</p>
+        </div>
+
+        <ul class="intro-features fadeUp">
+          <li><span class="check-icon">✓</span><span>FoSCoS basic registration, state license, and central license processing</span></li>
+          <li><span class="check-icon">✓</span><span>Mandatory 14-digit FSSAI registration number delivery within 3–7 working days</span></li>
+          <li><span class="check-icon">✓</span><span>Food label compliance audit to ensure legally mandatory package disclosures</span></li>
+          <li><span class="check-icon">✓</span><span>Timely annual return filing (Form D1/D2) & seamless license renewal support</span></li>
+        </ul>
+
+        <div class="links-row fadeUp">
+          <a href="#" class="text-link"><span class="play-icon">▶</span>How to Apply for FSSAI License?</a>
+          <a href="#" class="text-link pkg-link">
+            <span class="doc-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M8 7h8M8 11h8M8 15h5"/>
+              </svg>
+            </span>
+            View Packages
+          </a>
+        </div>
+
+        <div class="trust-box fadeUp">
+          <div class="trust-icon">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="var(--violet-pale)"/>
+              <path d="M24 8L8 16v10c0 8.4 6 16.2 16 18 10-1.8 16-9.6 16-18V16L24 8z" fill="var(--violet)" opacity="0.15"/>
+              <path d="M24 8L8 16v10c0 8.4 6 16.2 16 18 10-1.8 16-9.6 16-18V16L24 8z" stroke="var(--violet)" stroke-width="1.5"/>
+              <path d="M18 24l4 4 8-8" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="trust-text">Trusted by 45,000+ food business operators to maintain food safety compliance across India.</p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <div class="form-card fadeRight">
+          <h2 class="form-heading">Apply for FSSAI Food License</h2>
+          <p class="form-subheading">Our experts will connect with you shortly</p>
+
+          <div class="form-group">
+            <input type="tel" class="form-input" placeholder="Mobile Number" maxlength="10" />
+          </div>
+
+          <div class="form-group select-group">
+            <label class="select-label">Service</label>
+            <select class="form-select">
+              <option>Basic FSSAI Registration (Under ₹12L turnover)</option>
+              <option>State FSSAI License (₹12L to ₹20Cr turnover)</option>
+              <option>Central FSSAI License (Above ₹20Cr / Importers)</option>
+              <option>FSSAI Renewal</option>
+              <option>FSSAI Modification</option>
+              <option>Food Label Compliance</option>
+            </select>
+            <span class="select-arrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="whatsapp-row">
+            <span class="whatsapp-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+              </svg>
+            </span>
+            <span class="whatsapp-text">Get updates on</span>
+            <span class="whatsapp-label">WhatsApp</span>
+            <label class="toggle-switch">
+              <input type="checkbox" checked id="whatsapp-toggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <button class="get-started-btn" type="button">Get Started</button>
+
+          <div class="trust-badges">
+            <span class="badge">⭐ 4.9/5 FSSAI Rating</span>
+            <span class="badge">✅ FoSCoS Portal Experts</span>
+            <span class="badge">🏢 45K+ Licenses Issued</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <section class="partners">
+  <div class="partners-head">
+    <h2>Trusted Partners</h2>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+    </div>
+  </div>
+</section>
+
+
+  <section class="content">
+    <div class="sec1 fadeUp">
+      <h1 class="heading" style="text-align:center;">India's Trusted Food Safety & FSSAI Licensing Advisory</h1>
+      <p class="para" style="text-align:center;">Streamlining food safety compliance for small petty vendors, cloud kitchens, restaurants, and national food manufacturers.</p>
+      <div class="image-grid">
+        <img src="assets/images/google.png" alt="Google" />
+        <img src="assets/images/zolvit.svg" alt="Zolvit" />
+        <img src="assets/images/trustpilot.png" alt="Trustpilot" />
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="sec1 fadeUp">
+      <h1 class="heading" style="text-align:center;">Select Your FSSAI License Plan</h1>
+      <p class="para" style="text-align:center;">Guaranteed quick submission on the FoSCoS portal with expert document validation.</p>
+
+      <div class="pricing-container">
+        <div class="pricing-grid">
+
+          <!-- Card 1 -->
+          <div class="pricing-card fadeUp">
+            <div class="card-content">
+              <h3 class="card-title">Basic FSSAI Registration</h3>
+              <p class="card-subtitle">Ideal for small food businesses, petty vendors & retailers with turnover below ₹12 Lakhs</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹1,999</span>
+                <span class="discount-badge">₹1,000 off</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹999</span>
+                <span class="govt-fee">+ Govt. Fee</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Document Validation</li>
+                <li><span class="check-icon">✓</span> FoSCoS Portal Application Filing</li>
+                <li><span class="check-icon">✓</span> 14-Digit FSSAI Registration Number</li>
+                <li><span class="check-icon">✓</span> Digital FSSAI Certificate</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="pricing-card fadeUp lag1">
+            <div class="card-content">
+              <h3 class="card-title">State FSSAI License</h3>
+              <p class="card-subtitle">For restaurants, cloud kitchens, and food manufacturers with turnover ₹12L to ₹20Cr</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹3,999</span>
+                <span class="discount-badge">25% discount</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹2,999</span>
+                <span class="govt-fee">+ Govt. Fee</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Business Category Identification</li>
+                <li><span class="check-icon">✓</span> Form B Preparation & Filing</li>
+                <li><span class="check-icon">✓</span> Blueprint & Layout Plan Drafting</li>
+                <li><span class="check-icon">✓</span> State Food Safety Officer Query Response</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="pricing-card fadeUp lag2">
+            <div class="card-content">
+              <h3 class="card-title">Central FSSAI License</h3>
+              <p class="card-subtitle">Mandatory for food importers, exporters, large manufacturers, e-commerce, and turnover above ₹20Cr</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹7,999</span>
+                <span class="discount-badge">₹2,000 off</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹5,999</span>
+                <span class="govt-fee">+ Govt. Fee</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Central Authority Application Filing</li>
+                <li><span class="check-icon">✓</span> Import/Export Category Authorization</li>
+                <li><span class="check-icon">✓</span> Water Test Report Review</li>
+                <li><span class="check-icon">✓</span> End-to-End Authority Representation</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+        </div>
+        <p class="footer-note">Note: Government fee varies based on tenure chosen (1 to 5 years) and business activity type. <a href="#">T&amp;C</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <h1 class="heading fadeUp" style="text-align:center;">FSSAI Food Licensing Overview</h1>
+    <p class="para fadeUp" style="text-align:center;">FSSAI services help food businesses comply with India's food safety regulations.</p>
+
+    <div class="sec2 fadeUp">
+      <h1 class="heading">Why is FSSAI License Mandatory in India?</h1>
+      <div class="description">
+        <p class="para">FSSAI services help food businesses comply with India's food safety regulations. Every food manufacturer, distributor, restaurant, cloud kitchen, or food seller requires the appropriate FSSAI registration or license under the Food Safety and Standards Act, 2006.</p>
+        <p class="para">These services cover registration, licensing, renewals, modifications, annual returns, and food label compliance. Proper licensing builds consumer trust, ensures hygiene standards, and guarantees lawful food business operations without legal penalties.</p>
+      </div>
+    </div>
+
+    <div class="sec2 fadeUp">
+      <h1 class="heading">Understanding FSSAI License Categories</h1>
+      <div class="description">
+        <p class="para">Food Business Operators (FBOs) are classified into three tiers based on operational scale and annual turnover: Basic Registration for small businesses under ₹12 Lakhs, State License for medium enterprises (₹12 Lakhs to ₹20 Crores), and Central License for large manufacturers, importers, and e-commerce operators.</p>
+        <p class="para">Displaying your 14-digit FSSAI license number on packaged products, restaurant menus, and food delivery apps like Swiggy & Zomato is legally mandatory.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="focusSection" id="focus">
+    <div class="focusInner">
+      <div class="focusHead fadeUp">
+        <h2 class="heading">Three Tiers of FSSAI Licensing</h2>
+        <p class="sub">Determine your legal category on the Food Safety Compliance System (FoSCoS) portal.</p>
+      </div>
+      <div class="focusGrid">
+        <div class="focusCard fadeUp lag1">
+          <div class="focusIcon"><img src="assets/icons/business.png" alt="" class="card-icon-img"></div>
+          <h3>Basic FSSAI Registration</h3>
+          <p>For small petty food businesses, home kitchens, hawkers, and small retailers with annual turnover under ₹12 Lakhs per annum.</p>
+        </div>
+        <div class="focusCard fadeUp lag2">
+          <div class="focusIcon"><img src="assets/icons/production.png" alt="" class="card-icon-img"></div>
+          <h3>State FSSAI License</h3>
+          <p>For mid-sized food manufacturers, processors, restaurants, caterers, and distributors with annual turnover between ₹12 Lakhs and ₹20 Crores.</p>
+        </div>
+        <div class="focusCard fadeUp lag3">
+          <div class="focusIcon"><img src="assets/icons/world.png" alt="" class="card-icon-img"></div>
+          <h3>Central FSSAI License</h3>
+          <p>For large-scale food businesses, importers, exporters, multi-state chains, airport catering, and turnovers exceeding ₹20 Crores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibility-section">
+    <div class="eligibility-container">
+      <div class="illustration-col fadeLeft">
+        <img src="assets/illustrations/Coffee shop-amico.svg" alt="" />
+      </div>
+      <div class="content-col fadeRight">
+        <h2 class="eligibility-title">Requirements for FSSAI License</h2>
+        <p class="eligibility-desc">To secure an FSSAI Food License in India, food business operators must fulfill essential sanitation, structural, and documentation standards set by the Food Safety and Standards Authority of India.</p>
+        <h3 class="key-heading">Key Statutory Requirements</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span><strong>Valid Commercial / Home Office Address:</strong> Proof of food preparation or storage premises</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Food Safety Management System (FSMS):</strong> Plan outlining food safety and hygiene protocols</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Water Test Report:</strong> Certified lab analysis of potable water used in food processing</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Nominated Technical Person:</strong> Details of person responsible for food safety compliance</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-checklist-section">
+    <div class="registration-checklist-container">
+      <div class="registration-checklist-content fadeLeft">
+        <h2 class="eligibility-title">FSSAI Compliance Checklist</h2>
+        <p class="registration-checklist-desc">Ensure complete readiness before submitting your application on the FoSCoS portal to avoid license rejection.</p>
+        <ul class="registration-checklist-list">
+          <li><span class="registration-checklist-dot"></span><span>Identification and PAN of Food Business Operator</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Address proof of food operating premises</span></li>
+          <li><span class="registration-checklist-dot"></span><span>List of food product categories to be manufactured or sold</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Layout plan of manufacturing unit showing machinery installation</span></li>
+          <li><span class="registration-checklist-dot"></span><span>NOC from local municipality or panchayat</span></li>
+          <li><span class="registration-checklist-dot"></span><span>List of installed machinery and equipment specifications</span></li>
+          <li><span class="registration-checklist-dot"></span><span>FSSAI Form-B signed by authorized director/proprietor</span></li>
+        </ul>
+      </div>
+      <div class="registration-checklist-image fadeRight">
+        <img src="assets/illustrations/Online document-rafiki.svg" alt="Registration Checklist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibility-section">
+    <div class="eligibility-container">
+      <div class="illustration-col fadeLeft">
+        <img src="assets/illustrations/Certification-cuate.svg" alt="" />
+      </div>
+      <div class="content-col fadeRight">
+        <h2 class="eligibility-title">Documents Required for FSSAI Registration</h2>
+        <p class="eligibility-desc">Keep the following documents scanned and ready for online application filing.</p>
+
+        <h3 class="key-heading">Basic Documents</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span><strong>Identity Proof:</strong> PAN Card, Aadhaar Card, or Passport of proprietor/directors</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Address Proof:</strong> Electricity Bill, Rent Agreement, and Landlord NOC</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Photograph:</strong> Passport-size photo of applicant</span></li>
+        </ul>
+
+        <h3 class="key-heading" style="margin-top:30px;">For State & Central License</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span><strong>Premises Layout:</strong> Blueprint map showing dimensions and processing sections</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Water Report:</strong> Chemical & bacteriological testing report from recognized lab</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Entity Proof:</strong> Certificate of Incorporation / Partnership Deed</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-checklist-section" style="padding-top:0;">
+    <div class="registration-checklist-container">
+      <div class="content-col fadeLeft">
+        <h3 class="key-heading">For Importers & Exporters</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>Import Export Code (IEC) issued by DGFT</span></li>
+          <li><span class="bullet-dot"></span><span>Recall Plan declaration & FSMS Plan document</span></li>
+        </ul>
+
+        <h3 class="key-heading" style="margin-top:30px;">Ongoing Annual Compliance</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span><strong>Form D1 Annual Return:</strong> Annual sales and production report due by 31st May</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Renewal Application:</strong> To be submitted at least 30 days prior to license expiry</span></li>
+        </ul>
+      </div>
+      <div class="registration-checklist-image fadeRight">
+        <img src="assets/illustrations/Checklist-pana.svg" alt="Registration Checklist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-process-section" id="process">
+    <div class="process-header fadeUp">
+      <span class="process-badge">Step-by-Step Guide</span>
+      <h2>How to Obtain Your FSSAI License</h2>
+      <p>Follow our streamlined online procedure on the official FoSCoS government portal:</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card fadeUp lag1">
+        <div class="step-num">1</div>
+        <h3>Select Business Category</h3>
+        <p>Determine whether your business requires Basic Registration, State License, or Central License based on turnover and activity.</p>
+      </div>
+      <div class="process-card fadeUp lag2">
+        <div class="step-num">2</div>
+        <h3>Document Verification</h3>
+        <p>Our team audits premises proof, identity proofs, water reports, and food product category lists.</p>
+      </div>
+      <div class="process-card fadeUp lag3">
+        <div class="step-num">3</div>
+        <h3>FoSCoS Application Filing</h3>
+        <p>Submit Form A (Basic) or Form B (State/Central) on the official FoSCoS online portal with statutory fees.</p>
+      </div>
+      <div class="process-card fadeUp lag4">
+        <div class="step-num">4</div>
+        <h3>Application Reference Number</h3>
+        <p>Receive an 17-digit reference number to track online processing status with the Food Safety Department.</p>
+      </div>
+      <div class="process-card fadeUp lag1">
+        <div class="step-num">5</div>
+        <h3>Food Safety Inspection</h3>
+        <p>If required for State/Central licenses, a designated Food Safety Officer (FSO) inspects your premises.</p>
+      </div>
+      <div class="process-card fadeUp lag2">
+        <div class="step-num">6</div>
+        <h3>Query Resolution</h3>
+        <p>Immediate legal response and document resubmission if inspecting officers request clarification.</p>
+      </div>
+      <div class="process-card fadeUp lag3">
+        <div class="step-num">7</div>
+        <h3>FSSAI License Issuance</h3>
+        <p>The licensing authority issues the 14-digit FSSAI License Certificate with validity from 1 to 5 years.</p>
+      </div>
+      <div class="process-card fadeUp lag4">
+        <div class="step-num">8</div>
+        <h3>Display & Compliance</h3>
+        <p>Print and display your 14-digit license number on business premises, menus, packaging, and online delivery portals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sub Services Directory ── -->
+  <section class="directorySection onDark" id="directory">
+  <div class="directoryInner">
+
+    <h1 class="heading" style="text-align:center; margin:0 auto 20px;">
+      FSSAI Services Directory
+    </h1>
+
+    <p class="subheading" style="text-align:center; color:#918F98; margin:0 auto 30px;">
+      Explore our complete range of food safety licensing, renewal, and labeling solutions.
+    </p>
+
+    <div class="directoryGrid">
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/food-cart.png" alt="" class="card-icon-img">
+        <h3>Basic Registration</h3>
+        <p>FSSAI registration for small food stalls, petty vendors, and home kitchens with turnover under ₹12 Lakhs.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/drink.png" alt="" class="card-icon-img">
+        <h3>State License</h3>
+        <p>FSSAI State License for mid-sized restaurants, cloud kitchens, and food manufacturers (₹12L–₹20Cr turnover).</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag2">
+        <img src="assets/icons/meat.png" alt="" class="card-icon-img">
+        <h3>Central License</h3>
+        <p>FSSAI Central License for food importers, exporters, e-commerce platforms, and large manufacturers (₹20Cr+).</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag2">
+        <img src="assets/icons/certificate.png" alt="" class="card-icon-img">
+        <h3>Renewal</h3>
+        <p>Renew existing FSSAI licenses before expiration to maintain uninterrupted food business operations.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag3">
+        <img src="assets/icons/edit.png" alt="" class="card-icon-img">
+        <h3>Modification</h3>
+        <p>Update business address, food categories, company name, or capacity details on your existing FSSAI license.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag3">
+        <img src="assets/icons/tax.png" alt="" class="card-icon-img">
+        <h3>Annual Return</h3>
+        <p>Mandatory filing of Form D1 annual returns for food manufacturers and importers by May 31st each year.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/service.png" alt="" class="card-icon-img">
+        <h3>Food Label Compliance</h3>
+        <p>Audit packaged food labels for mandatory nutritional info, ingredients list, allergen declarations, and logo placement.</p>
+      </a>
+
+    </div>
+
+    <div class="statsBand fadeUp">
+
+      <div class="statItem">
+        <div class="statNum">7</div>
+        <div class="statLabel">FSSAI Food Services</div>
+      </div>
+
+      <div class="statItem">
+        <div class="statNum">100%</div>
+        <div class="statLabel">FoSCoS Portal Approval Rate</div>
+      </div>
+
+      <div class="statItem">
+        <div class="statNum">PAN India</div>
+        <div class="statLabel">Food Safety Licensing</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ── FAQ ── -->
+  <section class="faqSection">
+    <div class="faqInner">
+      <div class="faqHead fadeUp">
+        <h2 class="heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="faqList">
+        <details class="faqItem fadeUp">
+          <summary>Is FSSAI license required for home-based kitchens selling online?</summary>
+          <p>Yes, any individual or entity selling food items online or partnering with platforms like Swiggy and Zomato must possess at least a Basic FSSAI registration.</p>
+        </details>
+        <details class="faqItem fadeUp lag1">
+          <summary>What is the validity period of an FSSAI License?</summary>
+          <p>An FSSAI License or Registration can be obtained for a validity period ranging from 1 year to 5 years depending on the tenure selected during application filing.</p>
+        </details>
+        <details class="faqItem fadeUp lag2">
+          <summary>When should I apply for FSSAI renewal?</summary>
+          <p>You must apply for FSSAI license renewal at least 30 days prior to the expiration date mentioned on your certificate to avoid late fees of ₹100 per day.</p>
+        </details>
+        <details class="faqItem fadeUp lag3">
+          <summary>What penalty is imposed for operating without an FSSAI License?</summary>
+          <p>Operating a food business without a valid FSSAI license can attract imprisonment up to 6 months and a fine of up to ₹5,000,000 under Section 63 of the FSS Act.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+
+<footer>
+  <div class="footerWrap">
+
+    <div class="footerLogo"><img src="assets/images/logo.png" alt=""></div>
+
+    <!-- ============ TIER 1: quick-link columns ============ -->
+    <div class="footerGrid">
+
+      <div class="footerCol">
+        <h4>Registrations</h4>
+        <ul>
+          <li><a href="Business_registration.html">Business Registration</a></li>
+          <li><a href="ngo-registration.html">NGO &amp; Non-Profit</a></li>
+          <li><a href="international-business-setup.html">International Setup</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Tax &amp; GST</h4>
+        <ul>
+          <li><a href="gst-services.html">GST Services</a></li>
+          <li><a href="income-tax-tds.html">Income Tax &amp; TDS</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="mca-roc-compliance.html">MCA / ROC Compliance</a></li>
+          <li><a href="hr-payroll-labour-compliance.html">HR &amp; Payroll</a></li>
+          <li><a href="environmental-regulatory.html">Environmental &amp; Regulatory</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>IP &amp; Licensing</h4>
+        <ul>
+          <li><a href="trademark-intellectual-property.html">Trademark &amp; IP</a></li>
+          <li><a href="licenses-certifications.html">Licenses &amp; Certifications</a></li>
+          <li><a href="fssai-services.html">FSSAI Services</a></li>
+          <li><a href="regulatory-fintech-licensing.html">Fintech Licensing</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Legal &amp; Advisory</h4>
+        <ul>
+          <li><a href="legal-drafting-agreements.html">Legal Drafting</a></li>
+          <li><a href="legal-dispute-resolution.html">Dispute Resolution</a></li>
+          <li><a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ============ TIER 2: flowing quick-link rows ============ -->
+    <div class="footerRows">
+
+      <div class="footerRow">
+        <h4>Quick Links</h4>
+        <div class="footerRowLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="#process">How It Works</a>
+          <a href="#directory">All Services</a>
+          <a href="#lead">Contact</a>
+        </div>
+      </div>
+
+      <div class="footerRow">
+        <h4>Free Tools</h4>
+        <div class="footerRowLinks">
+          <a href="#directory">GST Calculator</a>
+          <a href="#directory">Income Tax Calculator</a>
+          <a href="#directory">TDS Calculator</a>
+          <a href="#directory">Company Name Availability Check</a>
+          <a href="#directory">Trademark Search</a>
+          <a href="#directory">NIC Code Lookup</a>
+          <a href="#directory">Compliance Deadline Calendar</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ LEGAL BLURB ============ -->
+    <div class="footerLegal">
+      <p>By continuing past this page, you agree to our <a href="#">Terms of Service</a>, <a href="#">Cookie Policy</a>, <a href="#">Privacy Policy</a> and <a href="#">Refund Policy</a>. © 2026 Incorvia. All rights reserved.</p>
+      <p>Incorvia Filing Desk, Rourkela, Odisha, India. Reach us at <a href="mailto:hello@incorvia.in">hello@incorvia.in</a>.</p>
+      <p>Please note we are a facilitation platform enabling access to reliable professionals. We do not act as a law firm and do not provide legal services ourselves. The information on this site is for general informational purposes only and should not be relied upon as legal advice or opinion.</p>
+    </div>
+
+  </div>
+
+  <!-- ============ BOTTOM BAR ============ -->
+  <div class="footerBottom">
+    <div class="footerBottomLeft">
+      <a href="about.html">About Us</a>
+      <a href="#">Press</a>
+      <a href="#lead">Contact Us</a>
+      <a href="#">Partner With Us</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footerBottomRight">
+      <div class="trustBadge"><i class="fa-solid fa-shield-halved"></i> Data Protected &amp; Encrypted</div>
+      <div class="footerSocials">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="footerWrap" style="padding-top:0; padding-bottom:28px; display:flex; gap:12px; flex-wrap:wrap;">
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-google-play"></i>
+      <span class="storeText"><small>Get it on</small><span>Google Play</span></span>
+    </a>
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-apple"></i>
+      <span class="storeText"><small>Download on the</small><span>App Store</span></span>
+    </a>
+  </div> -->
+
+</footer>
+
+
+<script>
+  // Sticky header
+  const siteHeader = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) siteHeader.classList.add('isPinned');
+    else siteHeader.classList.remove('isPinned');
+  });
+ document.getElementById('menuButton').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.add('isOpen');
+  });
+  document.getElementById('closeMobile').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.remove('isOpen');
+  });
+
+  const mobileToggle = document.getElementById('mobileServicesToggle');
+  const mobileSub = document.getElementById('mobileSubList');
+  mobileToggle.addEventListener('click', () => {
+    mobileToggle.classList.toggle('isOpen');
+    mobileSub.classList.toggle('isOpen');
+  });
+
+  document.querySelectorAll('.mobileNav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('isOpen'));
+  });
+  // Scroll reveal
+  function revealOnScroll() {
+    document.querySelectorAll('.fadeUp, .fadeLeft, .fadeRight').forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) el.classList.add('isVisible');
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+</script>
+
+</body>
+</html>

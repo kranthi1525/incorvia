@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HR, Payroll & Labour Compliance Services — Incorvia</title>
+<link rel="icon" type="image/png" href="assets/images/mark.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<!-- <link rel="stylesheet" href="one.css" /> -->
+<link rel="stylesheet" href="services.css" />
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="headerRow">
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="Incorvia" /></a>
+
+    <ul class="primaryNav">
+      <li><a href="index.html">Home</a></li>
+
+
+      <li class="hasFlyout" tabindex="0">
+        <a href="#"  class="isCurrent">Services <i class="fa-solid fa-chevron-down"></i></a>
+
+        <div class="flyoutMenu">
+          <div class="flyoutGrid">
+            <a href="Business_registration.html"><i class="fa-solid fa-building"></i>Business Registration</a>
+            <a href="ngo-registration.html"><i class="fa-solid fa-hand-holding-heart"></i>NGO &amp; Non-Profit</a>
+            <a href="trademark-intellectual-property.html"><i class="fa-solid fa-award"></i>Trademark,copyright &amp; IP (IPR)</a>
+            <a href="licenses-certifications.html"><i class="fa-solid fa-stamp"></i>Licenses &amp; Certifications</a>
+            <a href="fssai-services.html"><i class="fa-solid fa-utensils"></i>FSSAI Services</a>
+            <a href="gst-services.html"><i class="fa-solid fa-receipt"></i>GST Services</a>
+            <a href="income-tax-tds.html"><i class="fa-solid fa-file-invoice-dollar"></i>Income Tax &amp; TDS</a>
+            <a href="mca-roc-compliance.html"><i class="fa-solid fa-landmark"></i>MCA / ROC Compliance</a>
+            <a href="hr-payroll-labour-compliance.html"><i class="fa-solid fa-users"></i>HR &amp; Payroll Compliance</a>
+            <a href="accounting-financial-advisory.html"><i class="fa-solid fa-chart-line"></i>Accounting &amp; Advisory</a>
+            <a href="legal-drafting-agreements.html"><i class="fa-solid fa-file-signature"></i>Legal Drafting &amp; Agreements</a>
+            <a href="legal-dispute-resolution.html"><i class="fa-solid fa-scale-balanced"></i>Dispute Resolution</a>
+            <a href="environmental-regulatory.html"><i class="fa-solid fa-leaf"></i>Environmental &amp; Regulatory</a>
+            <a href="international-business-setup.html"><i class="fa-solid fa-earth-americas"></i>International Business Setup</a>
+            <a href="regulatory-fintech-licensing.html"><i class="fa-solid fa-building-columns"></i>Regulatory / Fintech Licensing</a>
+            <a href="#directory"><i class="fa-solid fa-calculator"></i>Free Business Tools</a>
+          </div>
+          <div class="flyoutFoot">
+            <a href="#directory">Browse the full directory <i class="fa-solid fa-arrow-right"></i></a>
+            <span>16 categories</span>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+
+    <div class="headerActions">
+      <a href="#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+      <button class="menuButton" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobileNav" id="mobileNav">
+  <div class="mobileNavBody">
+    <button class="closeMobile" id="closeMobile" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <button class="mobileServicesToggle" id="mobileServicesToggle">
+          Services <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mobileSubList" id="mobileSubList">
+          <a href="Business_registration.html">Business Registration</a>
+          <a href="ngo-registration.html">NGO &amp; Non-Profit</a>
+          <a href="trademark-intellectual-property.html">Trademark &amp; IP</a>
+          <a href="licenses-certifications.html">Licenses &amp; Certifications</a>
+          <a href="fssai-services.html">FSSAI Services</a>
+          <a href="gst-services.html">GST Services</a>
+          <a href="income-tax-tds.html">Income Tax &amp; TDS</a>
+          <a href="mca-roc-compliance.html">MCA / ROC Compliance</a>
+          <a href="hr-payroll-labour-compliance.html">HR &amp; Payroll Compliance</a>
+          <a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a>
+          <a href="legal-drafting-agreements.html">Legal Drafting</a>
+          <a href="legal-dispute-resolution.html">Legal Dispute Resolution</a>
+          <a href="environmental-regulatory.html">Environmental &amp; Regulatory</a>
+          <a href="international-business-setup.html">International Business Setup</a>
+          <a href="regulatory-fintech-licensing.html">Regulatory Fintech Licensing</a>
+          <a href="#directory">Free Business Tools</a>
+        </div>
+      </li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+    <a href="#lead" class="mobileNavCta">Get Started</a>
+  </div>
+</div>
+<main>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+
+        <div class="iso-badge fadeUp">
+          <span class="shield-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" fill="var(--violet)"/>
+              <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Only ISO 27001 Certified Platform in</span>
+          <span class="flag">🇮🇳</span>
+        </div>
+
+        <h1 class="main-heading fadeUp">HR, Payroll & Labour Law Compliance Services</h1>
+
+        <div class="description-box fadeUp">
+          <p>Streamline employee payroll, provident fund (EPF), employee state insurance (ESIC), professional tax, workplace POSH policy implementation, and statutory labour law compliance across all Indian states.</p>
+          <p class="reviewer">Reviewed by <a href="#">CA Phaneendra P</a>, HR & Labour Law Compliance Practitioner</p>
+          <p class="updated">Last Updated on July 04 2026, 10:00 AM</p>
+        </div>
+
+        <ul class="intro-features fadeUp">
+          <li><span class="check-icon">✓</span><span>End-to-end Employee Provident Fund (EPF) & ESIC monthly registration & ECR return filing</span></li>
+          <li><span class="check-icon">✓</span><span>Automated salary processing, payslip generation, and Professional Tax compliance</span></li>
+          <li><span class="check-icon">✓</span><span>POSH policy drafting, Internal Complaints Committee (ICC) setup, and employee training</span></li>
+          <li><span class="check-icon">✓</span><span>Complete Shop & Establishment and statutory labour register maintenance</span></li>
+        </ul>
+
+        <div class="links-row fadeUp">
+          <a href="#" class="text-link"><span class="play-icon">▶</span>How to Setup HR & Payroll Compliance?</a>
+          <a href="#" class="text-link pkg-link">
+            <span class="doc-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M8 7h8M8 11h8M8 15h5"/>
+              </svg>
+            </span>
+            View Packages
+          </a>
+        </div>
+
+        <div class="trust-box fadeUp">
+          <div class="trust-icon">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="var(--violet-pale)"/>
+              <path d="M24 8L8 16v10c0 8.4 6 16.2 16 18 10-1.8 16-9.6 16-18V16L24 8z" fill="var(--violet)" opacity="0.15"/>
+              <path d="M24 8L8 16v10c0 8.4 6 16.2 16 18 10-1.8 16-9.6 16-18V16L24 8z" stroke="var(--violet)" stroke-width="1.5"/>
+              <path d="M18 24l4 4 8-8" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="trust-text">Trusted by 35,000+ employers to protect worker rights and maintain hassle-free workplace compliance.</p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <div class="form-card fadeRight">
+          <h2 class="form-heading">Manage Payroll & Labour Compliance</h2>
+          <p class="form-subheading">Our HR legal experts will connect with you shortly</p>
+
+          <div class="form-group">
+            <input type="tel" class="form-input" placeholder="Mobile Number" maxlength="10" />
+          </div>
+
+          <div class="form-group select-group">
+            <label class="select-label">Service</label>
+            <select class="form-select">
+              <option>EPF & ESIC Registration</option>
+              <option>Monthly Payroll Management</option>
+              <option>Professional Tax Return</option>
+              <option>POSH Policy & ICC Setup</option>
+              <option>Labour Law Compliance Audit</option>
+            </select>
+            <span class="select-arrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="whatsapp-row">
+            <span class="whatsapp-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+              </svg>
+            </span>
+            <span class="whatsapp-text">Get updates on</span>
+            <span class="whatsapp-label">WhatsApp</span>
+            <label class="toggle-switch">
+              <input type="checkbox" checked id="whatsapp-toggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <button class="get-started-btn" type="button">Get Started</button>
+
+          <div class="trust-badges">
+            <span class="badge">⭐ 4.9/5 HR Rating</span>
+            <span class="badge">✅ Certified Payroll Experts</span>
+            <span class="badge">🏢 35K+ Managed Accounts</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <section class="partners">
+  <div class="partners-head">
+    <h2>Trusted Partners</h2>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+    </div>
+  </div>
+</section>
+
+
+  <section class="content">
+    <div class="sec1 fadeUp">
+      <h1 class="heading" style="text-align:center;">Comprehensive HR & Labour Compliance Management</h1>
+      <p class="para" style="text-align:center;">Protecting business owners against labour disputes and establishing transparent employee benefits.</p>
+      <div class="image-grid">
+        <img src="assets/images/google.png" alt="Google" />
+        <img src="assets/images/zolvit.svg" alt="Zolvit" />
+        <img src="assets/images/trustpilot.png" alt="Trustpilot" />
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="sec1 fadeUp">
+      <h1 class="heading" style="text-align:center;">Choose Your Payroll & HR Compliance Package</h1>
+      <p class="para" style="text-align:center;">Dedicated payroll managers, automated ECR challan generation, and POSH setup.</p>
+
+      <div class="pricing-container">
+        <div class="pricing-grid">
+
+          <!-- Card 1 -->
+          <div class="pricing-card fadeUp">
+            <div class="card-content">
+              <h3 class="card-title">EPF & ESIC Registration</h3>
+              <p class="card-subtitle">Establishment code registration on Shram Suvidha & EPFO employer portals</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹3,999</span>
+                <span class="discount-badge">₹1,500 off</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹2,499</span>
+                <span class="govt-fee">+ Govt. Fee</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Shram Suvidha Portal Account Creation</li>
+                <li><span class="check-icon">✓</span> EPFO Establishment Code Allocation</li>
+                <li><span class="check-icon">✓</span> ESIC Sub-Code Allotment</li>
+                <li><span class="check-icon">✓</span> Employer Digital Signature Registration</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="pricing-card fadeUp lag1">
+            <div class="card-content">
+              <h3 class="card-title">Managed Monthly Payroll</h3>
+              <p class="card-subtitle">Complete monthly salary processing, TDS on salary, payslips, and EPF/ESIC ECR</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹150 / employee</span>
+                <span class="discount-badge">33% discount</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹99</span>
+                <span class="govt-fee">/ employee / month</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Automated Salary Structure Calculation</li>
+                <li><span class="check-icon">✓</span> Password-Protected Digital Payslips</li>
+                <li><span class="check-icon">✓</span> EPF ECR & ESIC Monthly Challan Generation</li>
+                <li><span class="check-icon">✓</span> Form 16 Generation at Year-End</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="pricing-card fadeUp lag2">
+            <div class="card-content">
+              <h3 class="card-title">POSH Compliance Package</h3>
+              <p class="card-subtitle">Mandatory workplace sexual harassment prevention policy & Internal Complaints Committee setup</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹7,999</span>
+                <span class="discount-badge">₹3,000 off</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹4,999</span>
+                <span class="govt-fee">/ year</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Customized POSH Policy Drafting</li>
+                <li><span class="check-icon">✓</span> Internal Committee (IC) Formation Notice</li>
+                <li><span class="check-icon">✓</span> External Member Panel Nomination</li>
+                <li><span class="check-icon">✓</span> Employee Awareness Training Deck</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+        </div>
+        <p class="footer-note">Note: EPF is mandatory for establishments with 20+ employees; ESIC is mandatory for 10+ employees. <a href="#">T&amp;C</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <h1 class="heading fadeUp" style="text-align:center;">HR & Labour Compliance Overview</h1>
+    <p class="para fadeUp" style="text-align:center;">HR and labour compliance services help businesses manage employee payroll, statutory contributions, workplace policies, and labour law obligations.</p>
+
+    <div class="sec2 fadeUp">
+      <h1 class="heading">Why is Labour Compliance Essential for Employers?</h1>
+      <div class="description">
+        <p class="para">HR and labour compliance services help businesses manage employee payroll, statutory contributions, workplace policies, and labour law obligations. Proper compliance protects employers, improves employee welfare, and minimizes legal risks.</p>
+        <p class="para">Maintaining mandatory statutory registers under the Factories Act or Shops and Establishments Act prevents labor inspection notices and severe financial fines. Furthermore, compliant payroll practices boost employee retention and trust.</p>
+      </div>
+    </div>
+
+    <div class="sec2 fadeUp">
+      <h1 class="heading">Key Statutory Frameworks</h1>
+      <div class="description">
+        <p class="para">Under the Employees' Provident Funds Act (EPF), employers deduct 12% from employee basic pay and match contribution toward retirement benefits. Under ESIC, medical cover is extended to employees earning under ₹21,000 per month.</p>
+        <p class="para">The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH Act) mandates every organization with 10 or more employees to institute an Internal Committee and conduct annual training.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="focusSection" id="focus">
+    <div class="focusInner">
+      <div class="focusHead fadeUp">
+        <h2 class="heading">Pillars of Workforce Management</h2>
+        <p class="sub">Comprehensive HR compliance solutions for startups, SMEs, and large corporate enterprises.</p>
+      </div>
+      <div class="focusGrid">
+        <div class="focusCard fadeUp lag1">
+          <div class="focusIcon"><img src="assets/icons/registration.png" alt="" class="card-icon-img"></div>
+          <h3>Social Security (EPF & ESIC)</h3>
+          <p>Registration and monthly ECR filing for Provident Fund (EPF) and Employee State Insurance (ESIC) social security benefits.</p>
+        </div>
+        <div class="focusCard fadeUp lag2">
+          <div class="focusIcon"><img src="assets/icons/accounting.png" alt="" class="card-icon-img"></div>
+          <h3>Payroll & Tax Deduction</h3>
+          <p>End-to-end payroll processing, gross-to-net calculations, Professional Tax (PT) monthly filing, and Form 16 generation.</p>
+        </div>
+        <div class="focusCard fadeUp lag3">
+          <div class="focusIcon"><img src="assets/icons/trust.png" alt="" class="card-icon-img"></div>
+          <h3>Workplace Safety & POSH</h3>
+          <p>Formulating mandatory POSH policies, establishing Internal Complaints Committees (ICC), and filing POSH Annual Reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibility-section">
+    <div class="eligibility-container">
+      <div class="illustration-col fadeLeft">
+        <img src="assets/illustrations/Resume-amico.svg" alt="" />
+      </div>
+      <div class="content-col fadeRight">
+        <h2 class="eligibility-title">Requirements for Labour Law Compliance</h2>
+        <p class="eligibility-desc">Employers must fulfill statutory headcount thresholds defined under Indian labor statutes.</p>
+        <h3 class="key-heading">Headcount & Applicability Thresholds</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span><strong>EPF Applicability:</strong> Mandatory for establishments employing 20 or more persons</span></li>
+          <li><span class="bullet-dot"></span><span><strong>ESIC Applicability:</strong> Mandatory for non-factory commercial entities with 10 to 20+ employees</span></li>
+          <li><span class="bullet-dot"></span><span><strong>POSH Act Applicability:</strong> Mandatory Internal Committee for entities with 10 or more employees</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Professional Tax:</strong> State-wise registration for employers paying salary above threshold limits</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-checklist-section">
+    <div class="registration-checklist-container">
+      <div class="registration-checklist-content fadeLeft">
+        <h2 class="eligibility-title">HR & Payroll Compliance Checklist</h2>
+        <p class="registration-checklist-desc">Ensure complete monthly compliance readiness to avoid EPFO & ESIC interest and damages penalty notices.</p>
+        <ul class="registration-checklist-list">
+          <li><span class="registration-checklist-dot"></span><span>Shram Suvidha portal account registration</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Universal Account Number (UAN) generation for new employees</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Monthly ECR filing & EPF payment by 15th of every month</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Monthly ESIC contribution payment by 15th of every month</span></li>
+          <li><span class="registration-checklist-dot"></span><span>State-specific Professional Tax (PT) return filing</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Maintenance of Attendance, Leave, Overtime & Wage Registers</span></li>
+          <li><span class="registration-checklist-dot"></span><span>POSH Annual Report filing with District Officer by December 31st</span></li>
+        </ul>
+      </div>
+      <div class="registration-checklist-image fadeRight">
+        <img src="assets/illustrations/Coworking-amico.svg" alt="Registration Checklist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibility-section">
+    <div class="eligibility-container">
+      <div class="illustration-col fadeLeft">
+        <img src="assets/illustrations/Finance app-amico.svg" alt="" />
+      </div>
+      <div class="content-col fadeRight">
+        <h2 class="eligibility-title">Documents Required for EPF & ESIC Registration</h2>
+        <p class="eligibility-desc">Prepare these documents for online employer portal registration.</p>
+
+        <h3 class="key-heading">Employer Entity Documents</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>Certificate of Incorporation / Partnership Deed / Shop License</span></li>
+          <li><span class="bullet-dot"></span><span>PAN Card & GST Certificate of establishment</span></li>
+          <li><span class="bullet-dot"></span><span>Cancelled Cheque of company current bank account</span></li>
+        </ul>
+
+        <h3 class="key-heading" style="margin-top:30px;">Authorized Signatory Details</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>PAN & Aadhaar Card of Director / Primary Partner</span></li>
+          <li><span class="bullet-dot"></span><span>Class 3 Digital Signature Certificate (DSC) of authorized signatory</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-checklist-section" style="padding-top:0;">
+    <div class="registration-checklist-container">
+      <div class="content-col fadeLeft">
+        <h3 class="key-heading">For Employee Onboarding & Payroll</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>Employee Aadhaar Card, PAN Card & Bank Details (for UAN seeding)</span></li>
+          <li><span class="bullet-dot"></span><span>Nomination Details (Form 2 for EPF, Family details for ESIC Pehchan card)</span></li>
+        </ul>
+
+        <h3 class="key-heading" style="margin-top:30px;">For POSH Compliance</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>Names and designations of Internal Committee members</span></li>
+          <li><span class="bullet-dot"></span><span>Consent letter from External Subject Matter Expert</span></li>
+        </ul>
+      </div>
+      <div class="registration-checklist-image fadeRight">
+        <img src="assets/illustrations/Checklist-pana.svg" alt="Registration Checklist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-process-section" id="process">
+    <div class="process-header fadeUp">
+      <span class="process-badge">Step-by-Step Guide</span>
+      <h2>How Payroll & Labour Compliance Works</h2>
+      <p>Here is our systematic workflow for managing your HR legal compliance:</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card fadeUp lag1">
+        <div class="step-num">1</div>
+        <h3>Compliance Audit</h3>
+        <p>We review your current employee headcount, salary structures, and existing registrations to identify gaps.</p>
+      </div>
+      <div class="process-card fadeUp lag2">
+        <div class="step-num">2</div>
+        <h3>Portal Registration</h3>
+        <p>Obtain EPF Code, ESIC Sub-Code, and Professional Tax enrollment via the Shram Suvidha portal.</p>
+      </div>
+      <div class="process-card fadeUp lag3">
+        <div class="step-num">3</div>
+        <h3>UAN & Employee Seeding</h3>
+        <p>Generate UANs for new joiners and link Aadhaar/bank accounts for seamless EPFO approval.</p>
+      </div>
+      <div class="process-card fadeUp lag4">
+        <div class="step-num">4</div>
+        <h3>Monthly Attendance & Salary Processing</h3>
+        <p>Ingest monthly attendance registers to compute basic pay, allowances, PF, ESI, and PT deductions.</p>
+      </div>
+      <div class="process-card fadeUp lag1">
+        <div class="step-num">5</div>
+        <h3>ECR Challan Generation</h3>
+        <p>Generate Electronic Challan cum Return (ECR) for EPF and ESIC before the 15th of every month.</p>
+      </div>
+      <div class="process-card fadeUp lag2">
+        <div class="step-num">6</div>
+        <h3>Payslip & Tax Form Issuance</h3>
+        <p>Distribute digital monthly payslips and generate quarterly Form 16 salary tax deduction reports.</p>
+      </div>
+      <div class="process-card fadeUp lag3">
+        <div class="step-num">7</div>
+        <h3>POSH Training & Committee Setup</h3>
+        <p>Draft customized POSH policy manual, form Internal Committee, and conduct employee awareness sessions.</p>
+      </div>
+      <div class="process-card fadeUp lag4">
+        <div class="step-num">8</div>
+        <h3>Annual Labour Filings</h3>
+        <p>Submit annual labour returns and POSH compliance reports to respective state authority officers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sub Services Directory ── -->
+  <section class="directorySection onDark" id="directory">
+  <div class="directoryInner">
+
+    <h1 class="heading" style="text-align:center; margin:0 auto 20px;">
+      HR, Payroll & Labour Compliance Directory
+    </h1>
+
+    <p class="subheading" style="text-align:center; color:#918F98; margin:0 auto 30px;">
+      Explore our full suite of payroll outsourcing, employee social security, and labor law compliance services.
+    </p>
+
+    <div class="directoryGrid">
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/registration-white.png" alt="" class="card-icon-img">
+        <h3>EPF Registration & Filing</h3>
+        <p>Employer EPF establishment code registration, new employee UAN allotment, and monthly ECR filing.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/service.png" alt="" class="card-icon-img">
+        <h3>ESIC Registration & Filing</h3>
+        <p>Obtain 17-digit ESIC code, issue Pehchan cards, and file monthly employee medical insurance contributions.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag2">
+        <img src="assets/icons/mortgage-loan.png" alt="" class="card-icon-img">
+        <h3>Payroll Management</h3>
+        <p>Complete payroll outsourcing, attendance processing, CTC structuring, payslip generation, and salary TDS.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag2">
+        <img src="assets/icons/tax-compliance.png" alt="" class="card-icon-img">
+        <h3>Professional Tax Compliance</h3>
+        <p>State-wise Professional Tax registration (PTEC & PTRC), monthly deduction, and quarterly/annual return filing.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag3">
+        <img src="assets/icons/strategic-plan.png" alt="" class="card-icon-img">
+        <h3>POSH Compliance</h3>
+        <p>POSH policy drafting, Internal Complaints Committee (ICC) setup, external member nomination, and annual filing.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag3">
+        <img src="assets/icons/government.png" alt="" class="card-icon-img">
+        <h3>Labour Law Compliance</h3>
+        <p>Maintenance of statutory registers (Muster Roll, Wages, Overtime), inspection audit, and Shop & Establishment renewals.</p>
+      </a>
+
+    </div>
+
+    <div class="statsBand fadeUp">
+
+      <div class="statItem">
+        <div class="statNum">6</div>
+        <div class="statLabel">HR & Labour Compliance Services</div>
+      </div>
+
+      <div class="statItem">
+        <div class="statNum">100%</div>
+        <div class="statLabel">Shram Suvidha Portal Compliance</div>
+      </div>
+
+      <div class="statItem">
+        <div class="statNum">PAN India</div>
+        <div class="statLabel">Payroll & Labour Advisory</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ── FAQ ── -->
+  <section class="faqSection">
+    <div class="faqInner">
+      <div class="faqHead fadeUp">
+        <h2 class="heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="faqList">
+        <details class="faqItem fadeUp">
+          <summary>Is EPF registration voluntary if my company has fewer than 20 employees?</summary>
+          <p>Yes, startups and small entities with fewer than 20 employees can opt for voluntary EPF registration if both the employer and employees mutually agree to extend provident fund social security benefits.</p>
+        </details>
+        <details class="faqItem fadeUp lag1">
+          <summary>What is the monthly due date for EPF and ESIC challan payment?</summary>
+          <p>Monthly EPF ECR challan and ESIC payments must be deposited with the government portal by the 15th of the following month (e.g., January contributions must be paid by February 15th).</p>
+        </details>
+        <details class="faqItem fadeUp lag2">
+          <summary>Is POSH compliance mandatory for IT companies and remote teams?</summary>
+          <p>Yes, the POSH Act applies to all organizations with 10 or more employees, including IT firms and remote work environments. Online workplaces and video communications fall within statutory POSH jurisdiction.</p>
+        </details>
+        <details class="faqItem fadeUp lag3">
+          <summary>What penalty applies for non-compliance with the POSH Act?</summary>
+          <p>Failure to constitute an Internal Committee or non-compliance with POSH provisions can result in a fine of up to ₹50,000 and potential cancellation of business operating licenses for repeat offenses.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+
+<footer>
+  <div class="footerWrap">
+
+    <div class="footerLogo"><img src="assets/images/logo.png" alt=""></div>
+
+    <!-- ============ TIER 1: quick-link columns ============ -->
+    <div class="footerGrid">
+
+      <div class="footerCol">
+        <h4>Registrations</h4>
+        <ul>
+          <li><a href="Business_registration.html">Business Registration</a></li>
+          <li><a href="ngo-registration.html">NGO &amp; Non-Profit</a></li>
+          <li><a href="international-business-setup.html">International Setup</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Tax &amp; GST</h4>
+        <ul>
+          <li><a href="gst-services.html">GST Services</a></li>
+          <li><a href="income-tax-tds.html">Income Tax &amp; TDS</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="mca-roc-compliance.html">MCA / ROC Compliance</a></li>
+          <li><a href="hr-payroll-labour-compliance.html">HR &amp; Payroll</a></li>
+          <li><a href="environmental-regulatory.html">Environmental &amp; Regulatory</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>IP &amp; Licensing</h4>
+        <ul>
+          <li><a href="trademark-intellectual-property.html">Trademark &amp; IP</a></li>
+          <li><a href="licenses-certifications.html">Licenses &amp; Certifications</a></li>
+          <li><a href="fssai-services.html">FSSAI Services</a></li>
+          <li><a href="regulatory-fintech-licensing.html">Fintech Licensing</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Legal &amp; Advisory</h4>
+        <ul>
+          <li><a href="legal-drafting-agreements.html">Legal Drafting</a></li>
+          <li><a href="legal-dispute-resolution.html">Dispute Resolution</a></li>
+          <li><a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ============ TIER 2: flowing quick-link rows ============ -->
+    <div class="footerRows">
+
+      <div class="footerRow">
+        <h4>Quick Links</h4>
+        <div class="footerRowLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="#process">How It Works</a>
+          <a href="#directory">All Services</a>
+          <a href="#lead">Contact</a>
+        </div>
+      </div>
+
+      <div class="footerRow">
+        <h4>Free Tools</h4>
+        <div class="footerRowLinks">
+          <a href="#directory">GST Calculator</a>
+          <a href="#directory">Income Tax Calculator</a>
+          <a href="#directory">TDS Calculator</a>
+          <a href="#directory">Company Name Availability Check</a>
+          <a href="#directory">Trademark Search</a>
+          <a href="#directory">NIC Code Lookup</a>
+          <a href="#directory">Compliance Deadline Calendar</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ LEGAL BLURB ============ -->
+    <div class="footerLegal">
+      <p>By continuing past this page, you agree to our <a href="#">Terms of Service</a>, <a href="#">Cookie Policy</a>, <a href="#">Privacy Policy</a> and <a href="#">Refund Policy</a>. © 2026 Incorvia. All rights reserved.</p>
+      <p>Incorvia Filing Desk, Rourkela, Odisha, India. Reach us at <a href="mailto:hello@incorvia.in">hello@incorvia.in</a>.</p>
+      <p>Please note we are a facilitation platform enabling access to reliable professionals. We do not act as a law firm and do not provide legal services ourselves. The information on this site is for general informational purposes only and should not be relied upon as legal advice or opinion.</p>
+    </div>
+
+  </div>
+
+  <!-- ============ BOTTOM BAR ============ -->
+  <div class="footerBottom">
+    <div class="footerBottomLeft">
+      <a href="about.html">About Us</a>
+      <a href="#">Press</a>
+      <a href="#lead">Contact Us</a>
+      <a href="#">Partner With Us</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footerBottomRight">
+      <div class="trustBadge"><i class="fa-solid fa-shield-halved"></i> Data Protected &amp; Encrypted</div>
+      <div class="footerSocials">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="footerWrap" style="padding-top:0; padding-bottom:28px; display:flex; gap:12px; flex-wrap:wrap;">
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-google-play"></i>
+      <span class="storeText"><small>Get it on</small><span>Google Play</span></span>
+    </a>
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-apple"></i>
+      <span class="storeText"><small>Download on the</small><span>App Store</span></span>
+    </a>
+  </div> -->
+
+</footer>
+
+
+<script>
+  // Sticky header
+  const siteHeader = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) siteHeader.classList.add('isPinned');
+    else siteHeader.classList.remove('isPinned');
+  });
+ document.getElementById('menuButton').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.add('isOpen');
+  });
+  document.getElementById('closeMobile').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.remove('isOpen');
+  });
+
+  const mobileToggle = document.getElementById('mobileServicesToggle');
+  const mobileSub = document.getElementById('mobileSubList');
+  mobileToggle.addEventListener('click', () => {
+    mobileToggle.classList.toggle('isOpen');
+    mobileSub.classList.toggle('isOpen');
+  });
+
+  document.querySelectorAll('.mobileNav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('isOpen'));
+  });
+  // Scroll reveal
+  function revealOnScroll() {
+    document.querySelectorAll('.fadeUp, .fadeLeft, .fadeRight').forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) el.classList.add('isVisible');
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+</script>
+
+</body>
+</html>

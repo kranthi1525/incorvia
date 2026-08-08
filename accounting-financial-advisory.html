@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accounting & Financial Advisory Services — Incorvia</title>
+<link rel="icon" type="image/png" href="assets/images/mark.png" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<!-- <link rel="stylesheet" href="one.css" /> -->
+<link rel="stylesheet" href="services.css" />
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="headerRow">
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="Incorvia" /></a>
+
+    <ul class="primaryNav">
+      <li><a href="index.html">Home</a></li>
+
+
+      <li class="hasFlyout" tabindex="0">
+        <a href="#"  class="isCurrent">Services <i class="fa-solid fa-chevron-down"></i></a>
+
+        <div class="flyoutMenu">
+          <div class="flyoutGrid">
+            <a href="Business_registration.html"><i class="fa-solid fa-building"></i>Business Registration</a>
+            <a href="ngo-registration.html"><i class="fa-solid fa-hand-holding-heart"></i>NGO &amp; Non-Profit</a>
+            <a href="trademark-intellectual-property.html"><i class="fa-solid fa-award"></i>Trademark,copyright &amp; IP (IPR)</a>
+            <a href="licenses-certifications.html"><i class="fa-solid fa-stamp"></i>Licenses &amp; Certifications</a>
+            <a href="fssai-services.html"><i class="fa-solid fa-utensils"></i>FSSAI Services</a>
+            <a href="gst-services.html"><i class="fa-solid fa-receipt"></i>GST Services</a>
+            <a href="income-tax-tds.html"><i class="fa-solid fa-file-invoice-dollar"></i>Income Tax &amp; TDS</a>
+            <a href="mca-roc-compliance.html"><i class="fa-solid fa-landmark"></i>MCA / ROC Compliance</a>
+            <a href="hr-payroll-labour-compliance.html"><i class="fa-solid fa-users"></i>HR &amp; Payroll Compliance</a>
+            <a href="accounting-financial-advisory.html"><i class="fa-solid fa-chart-line"></i>Accounting &amp; Advisory</a>
+            <a href="legal-drafting-agreements.html"><i class="fa-solid fa-file-signature"></i>Legal Drafting &amp; Agreements</a>
+            <a href="legal-dispute-resolution.html"><i class="fa-solid fa-scale-balanced"></i>Dispute Resolution</a>
+            <a href="environmental-regulatory.html"><i class="fa-solid fa-leaf"></i>Environmental &amp; Regulatory</a>
+            <a href="international-business-setup.html"><i class="fa-solid fa-earth-americas"></i>International Business Setup</a>
+            <a href="regulatory-fintech-licensing.html"><i class="fa-solid fa-building-columns"></i>Regulatory / Fintech Licensing</a>
+            <a href="#directory"><i class="fa-solid fa-calculator"></i>Free Business Tools</a>
+          </div>
+          <div class="flyoutFoot">
+            <a href="#directory">Browse the full directory <i class="fa-solid fa-arrow-right"></i></a>
+            <span>16 categories</span>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+
+    <div class="headerActions">
+      <a href="#lead" class="ctaCompact">Get Started <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+      <button class="menuButton" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobileNav" id="mobileNav">
+  <div class="mobileNavBody">
+    <button class="closeMobile" id="closeMobile" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <button class="mobileServicesToggle" id="mobileServicesToggle">
+          Services <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mobileSubList" id="mobileSubList">
+          <a href="Business_registration.html">Business Registration</a>
+          <a href="ngo-registration.html">NGO &amp; Non-Profit</a>
+          <a href="trademark-intellectual-property.html">Trademark &amp; IP</a>
+          <a href="licenses-certifications.html">Licenses &amp; Certifications</a>
+          <a href="fssai-services.html">FSSAI Services</a>
+          <a href="gst-services.html">GST Services</a>
+          <a href="income-tax-tds.html">Income Tax &amp; TDS</a>
+          <a href="mca-roc-compliance.html">MCA / ROC Compliance</a>
+          <a href="hr-payroll-labour-compliance.html">HR &amp; Payroll Compliance</a>
+          <a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a>
+          <a href="legal-drafting-agreements.html">Legal Drafting</a>
+          <a href="legal-dispute-resolution.html">Legal Dispute Resolution</a>
+          <a href="environmental-regulatory.html">Environmental &amp; Regulatory</a>
+          <a href="international-business-setup.html">International Business Setup</a>
+          <a href="regulatory-fintech-licensing.html">Regulatory Fintech Licensing</a>
+          <a href="#directory">Free Business Tools</a>
+        </div>
+      </li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#lead">Contact</a></li>
+    </ul>
+    <a href="#lead" class="mobileNavCta">Get Started</a>
+  </div>
+</div>
+<main>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+
+        <div class="iso-badge fadeUp">
+          <span class="shield-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" fill="var(--violet)"/>
+              <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Only ISO 27001 Certified Platform in</span>
+          <span class="flag">🇮🇳</span>
+        </div>
+
+        <h1 class="main-heading fadeUp">Accounting, Bookkeeping & Financial Advisory Services</h1>
+
+        <div class="description-box fadeUp">
+          <p>Maintain accurate financial records and strategic growth planning. Our Chartered Accountant team provides cloud bookkeeping, Virtual CFO management, CMA bank reports, investor pitch decks, project reports, and financial due diligence.</p>
+          <p class="reviewer">Reviewed by <a href="#">CA Phaneendra P</a>, Strategic Corporate Finance Advisor</p>
+          <p class="updated">Last Updated on July 04 2026, 10:00 AM</p>
+        </div>
+
+        <ul class="intro-features fadeUp">
+          <li><span class="check-icon">✓</span><span>Cloud Bookkeeping & Monthly Financial Statement Preparation (Tally, Zoho, QuickBooks)</span></li>
+          <li><span class="check-icon">✓</span><span>Virtual CFO Services for budget planning, cash flow forecasting, and MIS reporting</span></li>
+          <li><span class="check-icon">✓</span><span>CMA Data Reports & Detailed Project Reports (DPR) for bank loan approvals</span></li>
+          <li><span class="check-icon">✓</span><span>Investor Pitch Decks & Financial Due Diligence for equity fundraising</span></li>
+        </ul>
+
+        <div class="links-row fadeUp">
+          <a href="#" class="text-link"><span class="play-icon">▶</span>How Cloud Accounting Works?</a>
+          <a href="#" class="text-link pkg-link">
+            <span class="doc-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M8 7h8M8 11h8M8 15h5"/>
+              </svg>
+            </span>
+            View Packages
+          </a>
+        </div>
+
+        <div class="trust-box fadeUp">
+          <div class="trust-icon">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="var(--violet-pale)"/>
+              <path d="M24 8L8 16v10c0 8.4 6 16.2 16 18 10-1.8 16-9.6 16-18V16L24 8z" fill="var(--violet)" opacity="0.15"/>
+              <path d="M24 8L8 16v10c0 8.4 6 16.2 16 18 10-1.8 16-9.6 16-18V16L24 8z" stroke="var(--violet)" stroke-width="1.5"/>
+              <path d="M18 24l4 4 8-8" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="trust-text">Trusted by 25,000+ businesses to maintain clean audit-ready books and secure institutional growth capital.</p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <div class="form-card fadeRight">
+          <h2 class="form-heading">Get Financial Advisory Support</h2>
+          <p class="form-subheading">Our CA team will connect with you shortly</p>
+
+          <div class="form-group">
+            <input type="tel" class="form-input" placeholder="Mobile Number" maxlength="10" />
+          </div>
+
+          <div class="form-group select-group">
+            <label class="select-label">Service</label>
+            <select class="form-select">
+              <option>Monthly Bookkeeping & Accounting</option>
+              <option>Virtual CFO Subscription</option>
+              <option>CMA Report for Bank Loan</option>
+              <option>Detailed Project Report (DPR)</option>
+              <option>Investor Pitch Deck & Financial Model</option>
+              <option>Financial Due Diligence Audit</option>
+            </select>
+            <span class="select-arrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="whatsapp-row">
+            <span class="whatsapp-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+              </svg>
+            </span>
+            <span class="whatsapp-text">Get updates on</span>
+            <span class="whatsapp-label">WhatsApp</span>
+            <label class="toggle-switch">
+              <input type="checkbox" checked id="whatsapp-toggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <button class="get-started-btn" type="button">Get Started</button>
+
+          <div class="trust-badges">
+            <span class="badge">⭐ 4.9/5 Rating</span>
+            <span class="badge">✅ Senior CA Advisory</span>
+            <span class="badge">🏢 25K+ Clients Managed</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <section class="partners">
+  <div class="partners-head">
+    <h2>Trusted Partners</h2>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-amazon1.svg" alt="Amazon"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-axis1.svg" alt="Axis Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-chugh.svg" alt="Chugh"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-digital1.svg" alt="Digital Showroom"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-ecell.svg" alt="e-Cell IIT Bombay"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-flipkart1.svg" alt="Flipkart"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-globalliner1.svg" alt="GlobalLinker"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-idfc1.svg" alt="IDFC Bank"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-kalaari-capital.svg" alt="Kalaari Capital"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-m2.svg" alt="M2"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-maatrum.svg" alt="MaaTrum"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-mag1.svg" alt="MAGAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payoneer1.svg" alt="Payoneer"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-payu1.svg" alt="PayU"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-rating-star.svg" alt="Rating Star"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-swiggy1.svg" alt="Swiggy"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-tas1.svg" alt="TAS"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-vaya.svg" alt="Vaya"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-yesbank.svg" alt="YES BANK"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/ic-your-story.svg" alt="Your Story"></div>
+      <div class="partner-pill"><img src="assets/images/marquee/user-blue.svg" alt="User-blue"></div>
+    </div>
+  </div>
+</section>
+
+
+  <section class="content">
+    <div class="sec1 fadeUp">
+      <h1 class="heading" style="text-align:center;">Comprehensive Accounting & Financial Advisory Platform</h1>
+      <p class="para" style="text-align:center;">Empowering business founders with audit-ready bookkeeping, financial modeling, and investor documentation.</p>
+      <div class="image-grid">
+        <img src="assets/images/google.png" alt="Google" />
+        <img src="assets/images/zolvit.svg" alt="Zolvit" />
+        <img src="assets/images/trustpilot.png" alt="Trustpilot" />
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="sec1 fadeUp">
+      <h1 class="heading" style="text-align:center;">Choose Your Financial Service Package</h1>
+      <p class="para" style="text-align:center;">Assigned dedicated accountant, cloud software setup, and monthly financial reporting.</p>
+
+      <div class="pricing-container">
+        <div class="pricing-grid">
+
+          <!-- Card 1 -->
+          <div class="pricing-card fadeUp">
+            <div class="card-content">
+              <h3 class="card-title">Monthly Bookkeeping</h3>
+              <p class="card-subtitle">For small businesses needing systematic ledger entry, bank reconciliation & P&L</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹4,999 / mo</span>
+                <span class="discount-badge">₹2,000 off</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹2,999</span>
+                <span class="govt-fee">/ month</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Dedicated Accountant Assignment</li>
+                <li><span class="check-icon">✓</span> Monthly Bank Statement Reconciliation</li>
+                <li><span class="check-icon">✓</span> Sales & Purchase Ledger Entries</li>
+                <li><span class="check-icon">✓</span> Monthly P&L Statement & Balance Sheet</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="pricing-card fadeUp lag1">
+            <div class="card-content">
+              <h3 class="card-title">CMA Data Report (Bank Loan)</h3>
+              <p class="card-subtitle">Credit Monitoring Arrangement (CMA) report for bank CC/OD and term loan sanction</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹7,999</span>
+                <span class="discount-badge">25% discount</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹5,999</span>
+                <span class="govt-fee">/ report</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> 5-Year Financial Projection Statements</li>
+                <li><span class="check-icon">✓</span> Working Capital & Ratio Analysis</li>
+                <li><span class="check-icon">✓</span> Maximum Permissible Bank Finance (MPBF)</li>
+                <li><span class="check-icon">✓</span> CA Signed & Certified CMA Sheet</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="pricing-card fadeUp lag2">
+            <div class="card-content">
+              <h3 class="card-title">Virtual CFO Subscription</h3>
+              <p class="card-subtitle">Complete executive financial leadership, cash flow control, and investor advisory</p>
+              <div class="price-discount-row">
+                <span class="old-price">₹24,999 / mo</span>
+                <span class="discount-badge">₹5,000 off</span>
+              </div>
+              <div class="main-price-row">
+                <span class="price-value">₹19,999</span>
+                <span class="govt-fee">/ month</span>
+              </div>
+              <button class="btn-get-started">Get Started</button>
+              <h4 class="features-heading">What You'll Get</h4>
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Senior CA Virtual CFO Assignment</li>
+                <li><span class="check-icon">✓</span> Bi-weekly Cash Flow & MIS Meetings</li>
+                <li><span class="check-icon">✓</span> Budgeting, Burn Rate & Pricing Strategy</li>
+                <li><span class="check-icon">✓</span> Investor Board Deck Preparation</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <hr class="divider" />
+              <a href="#" class="other-plans-link">Check For Other Plans</a>
+            </div>
+          </div>
+
+        </div>
+        <p class="footer-note">Note: Bookkeeping pricing varies based on monthly invoice transaction volume. <a href="#">T&amp;C</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <h1 class="heading fadeUp" style="text-align:center;">Accounting & Financial Advisory Overview</h1>
+    <p class="para fadeUp" style="text-align:center;">Accounting and financial advisory services help businesses maintain accurate financial records, improve decision-making, and meet statutory requirements.</p>
+
+    <div class="sec2 fadeUp">
+      <h1 class="heading">Why Professional Accounting is Critical for Growth</h1>
+      <div class="description">
+        <p class="para">Accounting and financial advisory services help businesses maintain accurate financial records, improve decision-making, and meet statutory requirements. These services include bookkeeping, accounting, Virtual CFO, CMA reports, project reports, pitch decks, and due diligence.</p>
+        <p class="para">Maintaining clean, audit-ready financial ledgers ensures accurate tax calculations, prevents audit disallowances, and provides real-time visibility into profit margins and cash flow health.</p>
+      </div>
+    </div>
+
+    <div class="sec2 fadeUp">
+      <h1 class="heading">Fundraising & Debt Financing Advisory</h1>
+      <div class="description">
+        <p class="para">Securing bank loan facilities (Cash Credit / Overdraft / Term Loans) requires a detailed Credit Monitoring Arrangement (CMA) report certified by a Chartered Accountant. Detailed Project Reports (DPR) evaluate project feasibility and ROI for credit officers.</p>
+        <p class="para">For equity fundraising, professionally prepared pitch decks, financial valuation models, and financial due diligence audits provide institutional venture capitalists with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="focusSection" id="focus">
+    <div class="focusInner">
+      <div class="focusHead fadeUp">
+        <h2 class="heading">Financial Advisory Solutions</h2>
+        <p class="sub">Structured accounting and financial management services tailored for modern operating businesses.</p>
+      </div>
+      <div class="focusGrid">
+        <div class="focusCard fadeUp lag1">
+          <div class="focusIcon"><img src="assets/icons/accounting.png" alt="" class="card-icon-img"></div>
+          <h3>Core Accounting & Bookkeeping</h3>
+          <p>Day-to-day transaction recording, bank reconciliation, accounts receivable/payable management, and monthly profit statements.</p>
+        </div>
+        <div class="focusCard fadeUp lag2">
+          <div class="focusIcon"><img src="assets/icons/founder.png" alt="" class="card-icon-img"></div>
+          <h3>Virtual CFO & Strategic Finance</h3>
+          <p>Executive financial governance, cash flow forecasting, unit economics optimization, and monthly management reporting (MIS).</p>
+        </div>
+        <div class="focusCard fadeUp lag3">
+          <div class="focusIcon"><img src="assets/icons/capital-venture.png" alt="" class="card-icon-img"></div>
+          <h3>Debt & Equity Fundraising</h3>
+          <p>Bank CMA reports, Detailed Project Reports (DPR), investor pitch decks, valuation certificates, and financial due diligence audits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibility-section">
+    <div class="eligibility-container">
+      <div class="illustration-col fadeLeft">
+        <img src="assets/illustrations/Finance app-amico.svg" alt="" />
+      </div>
+      <div class="content-col fadeRight">
+        <h2 class="eligibility-title">Requirements for Accounting Services</h2>
+        <p class="eligibility-desc">Establishing a disciplined bookkeeping workflow requires timely submission of financial transaction data and bank statements.</p>
+        <h3 class="key-heading">Filing & Record Keeping Standards</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span><strong>Statutory Maintenance:</strong> Books of accounts must be retained for at least 8 preceding financial years</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Accrual System:</strong> Companies Act mandates double-entry mercantile accrual accounting system</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Audit Trail Software:</strong> Cloud software must maintain immutable audit trail logs for every edit</span></li>
+          <li><span class="bullet-dot"></span><span><strong>Bank Statement Sync:</strong> Monthly CSV / PDF bank statement feed for automated reconciliation</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-checklist-section">
+    <div class="registration-checklist-container">
+      <div class="registration-checklist-content fadeLeft">
+        <h2 class="eligibility-title">Accounting & Financial Checklist</h2>
+        <p class="registration-checklist-desc">Follow this monthly checklist to maintain seamless accounting and prepare for annual statutory audits.</p>
+        <ul class="registration-checklist-list">
+          <li><span class="registration-checklist-dot"></span><span>Collection of sales tax invoices and purchase bills</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Bank statement reconciliation with accounting ledger</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Vendor payment processing & TDS deduction recording</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Monthly GST GSTR-2B purchase credit reconciliation</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Fixed Asset Register & Depreciation computation</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Monthly Profit & Loss Statement & Balance Sheet generation</span></li>
+          <li><span class="registration-checklist-dot"></span><span>Quarterly management MIS review with Virtual CFO</span></li>
+        </ul>
+      </div>
+      <div class="registration-checklist-image fadeRight">
+        <img src="assets/illustrations/E-Wallet-amico.svg" alt="Registration Checklist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibility-section">
+    <div class="eligibility-container">
+      <div class="illustration-col fadeLeft">
+        <img src="assets/illustrations/Online report-amico.svg" alt="" />
+      </div>
+      <div class="content-col fadeRight">
+        <h2 class="eligibility-title">Documents Required for Bookkeeping & Reports</h2>
+        <p class="eligibility-desc">Share these documents with your dedicated accounting manager.</p>
+
+        <h3 class="key-heading">For Monthly Bookkeeping</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>Bank Statements of all business current accounts</span></li>
+          <li><span class="bullet-dot"></span><span>Sales Invoices & Purchase Bills (PDF / Scanned copies)</span></li>
+          <li><span class="bullet-dot"></span><span>Expense Vouchers & Payment Receipts</span></li>
+        </ul>
+
+        <h3 class="key-heading" style="margin-top:30px;">For Bank CMA & Project Reports</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>Audited Financial Statements for past 2–3 financial years</span></li>
+          <li><span class="bullet-dot"></span><span>Sanction letter of existing bank loan facilities</span></li>
+          <li><span class="bullet-dot"></span><span>Proposed project expansion cost estimate & quotation copies</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-checklist-section" style="padding-top:0;">
+    <div class="registration-checklist-container">
+      <div class="content-col fadeLeft">
+        <h3 class="key-heading">For Financial Due Diligence & Pitch Decks</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>3-Year Historical Financial Ledger Data</span></li>
+          <li><span class="bullet-dot"></span><span>Cap Table (Shareholding Pattern & Convertible Notes)</span></li>
+          <li><span class="bullet-dot"></span><span>Customer contracts, SaaS metrics, and unit economics data</span></li>
+        </ul>
+
+        <h3 class="key-heading" style="margin-top:30px;">System Access</h3>
+        <ul class="eligibility-list">
+          <li><span class="bullet-dot"></span><span>Guest accountant access to Tally Prime, Zoho Books, or QuickBooks</span></li>
+        </ul>
+      </div>
+      <div class="registration-checklist-image fadeRight">
+        <img src="assets/illustrations/team checklist-amico.svg" alt="Registration Checklist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-process-section" id="process">
+    <div class="process-header fadeUp">
+      <span class="process-badge">Step-by-Step Guide</span>
+      <h2>How Financial Advisory Services Work</h2>
+      <p>Here is our structured workflow for financial management and reporting:</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card fadeUp lag1">
+        <div class="step-num">1</div>
+        <h3>Accounting Onboarding & Software Setup</h3>
+        <p>We configure cloud accounting software (Zoho Books/Tally Prime) with audit trail features and customized chart of accounts.</p>
+      </div>
+      <div class="process-card fadeUp lag2">
+        <div class="step-num">2</div>
+        <h3>Data Collection & Ingestion</h3>
+        <p>Monthly upload of sales invoices, purchase bills, bank statements, and expense receipts to our secure portal.</p>
+      </div>
+      <div class="process-card fadeUp lag3">
+        <div class="step-num">3</div>
+        <h3>Transaction Categorization</h3>
+        <p>Our accountants record ledger entries, verify GST/TDS tax deductions, and reconcile bank statement feeds.</p>
+      </div>
+      <div class="process-card fadeUp lag4">
+        <div class="step-num">4</div>
+        <h3>Monthly Financial Close</h3>
+        <p>Finalizing month-end accruals, depreciation, and generating monthly Balance Sheet and P&L Statements.</p>
+      </div>
+      <div class="process-card fadeUp lag1">
+        <div class="step-num">5</div>
+        <h3>MIS & Virtual CFO Review</h3>
+        <p>Virtual CFO conducts executive review of cash flow trends, budget variances, and key performance indicators.</p>
+      </div>
+      <div class="process-card fadeUp lag2">
+        <div class="step-num">6</div>
+        <h3>Bank CMA / DPR Preparation</h3>
+        <p>Drafting comprehensive 5-year financial projections and CMA reports for bank credit sanction.</p>
+      </div>
+      <div class="process-card fadeUp lag3">
+        <div class="step-num">7</div>
+        <h3>Investor Due Diligence Audit</h3>
+        <p>Executing thorough financial due diligence, verifying quality of earnings, and preparing data room reports.</p>
+      </div>
+      <div class="process-card fadeUp lag4">
+        <div class="step-num">8</div>
+        <h3>Annual Statutory Audit Support</h3>
+        <p>Handing over organized, audit-ready financial statements to statutory auditors for smooth audit sign-off.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sub Services Directory ── -->
+  <section class="directorySection onDark" id="directory">
+  <div class="directoryInner">
+
+    <h1 class="heading" style="text-align:center; margin:0 auto 20px;">
+      Accounting & Financial Advisory Directory
+    </h1>
+
+    <p class="subheading" style="text-align:center; color:#918F98; margin:0 auto 30px;">
+      Explore our complete catalog of cloud bookkeeping, virtual CFO, bank report, and due diligence solutions.
+    </p>
+
+    <div class="directoryGrid">
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/ledger.png" alt="" class="card-icon-img">
+        <h3>Bookkeeping</h3>
+        <p>Day-to-day ledger posting, bank statement reconciliation, and expense tracking by dedicated accountants.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/graph.png" alt="" class="card-icon-img">
+        <h3>Accounting</h3>
+        <p>Monthly financial statement preparation, trial balance finalization, and statutory accounting compliance.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag2">
+        <img src="assets/icons/dashboard.png" alt="" class="card-icon-img">
+        <h3>Virtual CFO</h3>
+        <p>Strategic financial leadership, cash flow forecasting, unit economics management, and investor board deck guidance.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag2">
+        <img src="assets/icons/consultation.png" alt="" class="card-icon-img">
+        <h3>Financial Consultancy</h3>
+        <p>Expert advisory on capital structure, working capital management, tax planning, and corporate restructuring.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag3">
+        <img src="assets/icons/analysis.png" alt="" class="card-icon-img">
+        <h3>CMA Report</h3>
+        <p>Credit Monitoring Arrangement (CMA) 5-year financial data report certified by CA for bank loan sanctions.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag3">
+        <img src="assets/icons/checklist.png" alt="" class="card-icon-img">
+        <h3>Project Report</h3>
+        <p>Detailed Project Report (DPR) evaluating technical feasibility, market analysis, and financial projections for funding.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/teaching.png" alt="" class="card-icon-img">
+        <h3>Pitch Deck</h3>
+        <p>Investor-ready pitch presentation and 5-year financial valuation model for venture capital fundraising.</p>
+      </a>
+
+      <a href="#" class="fileCard fadeUp lag1">
+        <img src="assets/icons/performance-review.png" alt="" class="card-icon-img">
+        <h3>Due Diligence</h3>
+        <p>Comprehensive financial and tax due diligence audit for mergers, acquisitions, and equity investment rounds.</p>
+      </a>
+
+    </div>
+
+    <div class="statsBand fadeUp">
+
+      <div class="statItem">
+        <div class="statNum">8</div>
+        <div class="statLabel">Accounting & Finance Services</div>
+      </div>
+
+      <div class="statItem">
+        <div class="statNum">100%</div>
+        <div class="statLabel">Audit-Ready Financial Ledgers</div>
+      </div>
+
+      <div class="statItem">
+        <div class="statNum">PAN India</div>
+        <div class="statLabel">Chartered Accountant Advisory</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ── FAQ ── -->
+  <section class="faqSection">
+    <div class="faqInner">
+      <div class="faqHead fadeUp">
+        <h2 class="heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="faqList">
+        <details class="faqItem fadeUp">
+          <summary>Which software is used for cloud bookkeeping?</summary>
+          <p>We work with all leading accounting platforms including Zoho Books, Tally Prime, QuickBooks, and Busy. Our team sets up cloud access so you can view your real-time financial dashboard anytime.</p>
+        </details>
+        <details class="faqItem fadeUp lag1">
+          <summary>What is a CMA Report and why is it needed for bank loans?</summary>
+          <p>A Credit Monitoring Arrangement (CMA) report contains past 2 years' audited financials and 3 to 5 years' projected financial statements. Banks mandate a CA-certified CMA report to evaluate working capital credit limits.</p>
+        </details>
+        <details class="faqItem fadeUp lag2">
+          <summary>How does a Virtual CFO differ from a full-time CFO?</summary>
+          <p>A Virtual CFO provides high-level executive financial management and strategic guidance on a part-time or subscription basis, giving startups senior expertise at a fraction of the cost of a full-time CFO.</p>
+        </details>
+        <details class="faqItem fadeUp lag3">
+          <summary>What is included in a Financial Due Diligence audit?</summary>
+          <p>Financial Due Diligence verifies historical financial performance, quality of earnings, working capital trends, hidden tax liabilities, and internal control systems before an investment or M&A transaction.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+
+<footer>
+  <div class="footerWrap">
+
+    <div class="footerLogo"><img src="assets/images/logo.png" alt=""></div>
+
+    <!-- ============ TIER 1: quick-link columns ============ -->
+    <div class="footerGrid">
+
+      <div class="footerCol">
+        <h4>Registrations</h4>
+        <ul>
+          <li><a href="Business_registration.html">Business Registration</a></li>
+          <li><a href="ngo-registration.html">NGO &amp; Non-Profit</a></li>
+          <li><a href="international-business-setup.html">International Setup</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Tax &amp; GST</h4>
+        <ul>
+          <li><a href="gst-services.html">GST Services</a></li>
+          <li><a href="income-tax-tds.html">Income Tax &amp; TDS</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="mca-roc-compliance.html">MCA / ROC Compliance</a></li>
+          <li><a href="hr-payroll-labour-compliance.html">HR &amp; Payroll</a></li>
+          <li><a href="environmental-regulatory.html">Environmental &amp; Regulatory</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>IP &amp; Licensing</h4>
+        <ul>
+          <li><a href="trademark-intellectual-property.html">Trademark &amp; IP</a></li>
+          <li><a href="licenses-certifications.html">Licenses &amp; Certifications</a></li>
+          <li><a href="fssai-services.html">FSSAI Services</a></li>
+          <li><a href="regulatory-fintech-licensing.html">Fintech Licensing</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Legal &amp; Advisory</h4>
+        <ul>
+          <li><a href="legal-drafting-agreements.html">Legal Drafting</a></li>
+          <li><a href="legal-dispute-resolution.html">Dispute Resolution</a></li>
+          <li><a href="accounting-financial-advisory.html">Accounting &amp; Advisory</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ============ TIER 2: flowing quick-link rows ============ -->
+    <div class="footerRows">
+
+      <div class="footerRow">
+        <h4>Quick Links</h4>
+        <div class="footerRowLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="#process">How It Works</a>
+          <a href="#directory">All Services</a>
+          <a href="#lead">Contact</a>
+        </div>
+      </div>
+
+      <div class="footerRow">
+        <h4>Free Tools</h4>
+        <div class="footerRowLinks">
+          <a href="#directory">GST Calculator</a>
+          <a href="#directory">Income Tax Calculator</a>
+          <a href="#directory">TDS Calculator</a>
+          <a href="#directory">Company Name Availability Check</a>
+          <a href="#directory">Trademark Search</a>
+          <a href="#directory">NIC Code Lookup</a>
+          <a href="#directory">Compliance Deadline Calendar</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ LEGAL BLURB ============ -->
+    <div class="footerLegal">
+      <p>By continuing past this page, you agree to our <a href="#">Terms of Service</a>, <a href="#">Cookie Policy</a>, <a href="#">Privacy Policy</a> and <a href="#">Refund Policy</a>. © 2026 Incorvia. All rights reserved.</p>
+      <p>Incorvia Filing Desk, Rourkela, Odisha, India. Reach us at <a href="mailto:hello@incorvia.in">hello@incorvia.in</a>.</p>
+      <p>Please note we are a facilitation platform enabling access to reliable professionals. We do not act as a law firm and do not provide legal services ourselves. The information on this site is for general informational purposes only and should not be relied upon as legal advice or opinion.</p>
+    </div>
+
+  </div>
+
+  <!-- ============ BOTTOM BAR ============ -->
+  <div class="footerBottom">
+    <div class="footerBottomLeft">
+      <a href="about.html">About Us</a>
+      <a href="#">Press</a>
+      <a href="#lead">Contact Us</a>
+      <a href="#">Partner With Us</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footerBottomRight">
+      <div class="trustBadge"><i class="fa-solid fa-shield-halved"></i> Data Protected &amp; Encrypted</div>
+      <div class="footerSocials">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="footerWrap" style="padding-top:0; padding-bottom:28px; display:flex; gap:12px; flex-wrap:wrap;">
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-google-play"></i>
+      <span class="storeText"><small>Get it on</small><span>Google Play</span></span>
+    </a>
+    <a href="#" class="storeBtn">
+      <i class="fa-brands fa-apple"></i>
+      <span class="storeText"><small>Download on the</small><span>App Store</span></span>
+    </a>
+  </div> -->
+
+</footer>
+
+
+<script>
+  // Sticky header
+  const siteHeader = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) siteHeader.classList.add('isPinned');
+    else siteHeader.classList.remove('isPinned');
+  });
+ document.getElementById('menuButton').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.add('isOpen');
+  });
+  document.getElementById('closeMobile').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.remove('isOpen');
+  });
+
+  const mobileToggle = document.getElementById('mobileServicesToggle');
+  const mobileSub = document.getElementById('mobileSubList');
+  mobileToggle.addEventListener('click', () => {
+    mobileToggle.classList.toggle('isOpen');
+    mobileSub.classList.toggle('isOpen');
+  });
+
+  document.querySelectorAll('.mobileNav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('isOpen'));
+  });
+  // Scroll reveal
+  function revealOnScroll() {
+    document.querySelectorAll('.fadeUp, .fadeLeft, .fadeRight').forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) el.classList.add('isVisible');
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+</script>
+
+</body>
+</html>

@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Incorvia — Nav with Services Dropdown</title>
+<title>Incorvia — Contact</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #1C1B22;
@@ -14,19 +15,24 @@
     --ink-faint: #918F98;
     --violet: #4E3A96;
     --violet-deep: #372A6D;
-    --violet-pale: #F5F3FA;
     --gold: #B9843C;
     --gold-deep: #93692C;
+    --mauve: #A8699C;
     --paper: #FDFCFA;
+    --cream: #F6F4F0;
     --line: rgba(28, 27, 34, 0.1);
     --line-soft: rgba(28, 27, 34, 0.06);
     --radius: 16px;
+    --font-display: "Newsreader", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--paper); }
-  a { text-decoration: none; }
-  ul { list-style: none; }
-  button { font-family: inherit; cursor: pointer; }
+  html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
+  body { font-family: var(--font-body); background: var(--paper); }
+  a { text-decoration: none; color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 
 </style>
 </head>
@@ -34,7 +40,14 @@
 
 
 <script>
-
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const btn = contactForm.querySelector('.submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = 'Sending… <i class="fa-solid fa-circle-notch fa-spin"></i>';
+    // TODO: wire this up to your actual form-handling endpoint
+  });
 </script>
 
 </body>
